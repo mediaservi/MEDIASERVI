@@ -13,7 +13,7 @@ Web personal, gratuita y sin publicidad ni ingresos. Aviso legal en [`LEGAL.md`]
 
 ## Icono
 
-Icono de pestaña y de app en el estilo de placa de la familia AVHUB (`assets/logos/mediaservi-icono.svg`, `-icono-64.png`, `-icono-180.png`): placa con degradado negro a morado, filete negro y sombra morada, con la cara de Mevi en el aro verde. El logo de la cabecera no cambia.
+Icono de pestaña y de app: el isotipo original de la app, con su color. El icono en estilo de placa de noviembre de 2026 se retiró el 29-11-2026 por decisión de Josep.
 
 ## Mevi 3D
 
