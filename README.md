@@ -7,6 +7,10 @@ Una web de una sola pantalla, en español e inglés, con portada, museo digital 
 ## Accesos directos (27-11-2026)
 En el pie, junto a «Aviso legal», el enlace **ACCESOS DIRECTOS** abre una ventana con la dirección de esta web (resaltada, «Estás aquí»), la de la portada AVHUB y la de cada app: SCREENS, SYSTEMS, ADPOSTER, VJSHOW y MSGAME. Cada línea lleva el nombre (abre la web), la dirección entera para leerla o dictarla y un botón COPIAR. Va en el idioma de la web (en catalán si el navegador lo está); `mediaservi.com/#accesos` la abre directamente. Código en `assets/accesos.js`. Probada en TV, ordenador, tablet y móvil vertical y horizontal; en móviles estrechos el pie aprieta la interletra para que quepa entero.
 
+## Móvil (03-12-2026)
+- Los números de las pestañas de abajo (01–05) van en letra monoespaciada nítida en el móvil; la de puntos se emborronaba a ese tamaño. La web ya no deja que el móvil agrande la letra por su cuenta, y el pie se ajusta para no cortarse.
+- Mevi vuelve a pasear en el móvil aunque no haya hueco junto a la cuenta atrás (ver «Mevi 3D»).
+
 ## Aviso legal
 
 Web personal, gratuita y sin publicidad ni ingresos. Aviso legal en [`LEGAL.md`](LEGAL.md), garantías y responsabilidad en [`DISCLAIMER.md`](DISCLAIMER.md), privacidad en [`PRIVACY.md`](PRIVACY.md) y cookies en [`COOKIES.md`](COOKIES.md). Los tipos de letra y three.js se sirven desde este repositorio (`assets/fonts`, `assets/lib`). El enlace «Aviso legal» está en el pie de todas las páginas (portada y `klub/`) y abre un resumen en una ventana de la propia web (`assets/aviso.js`), con enlaces a los cuatro documentos.
@@ -23,7 +27,7 @@ La mascota Mevi está en 3D y animada (`assets/mevi3d.js` y `assets/3d/mevi.glb`
 - La textura queda en pocos colores lisos (traje, guantes, pelo y cinturón), sin manchitas sueltas, y la piel va suavizada.
 - Las normales de la malla van suavizadas, para que la luz no marque los pliegues y bultos que deja la generación 3D. Sale en tres sitios:
 - **INICIO, en ordenador y tablet**: camina sobre la línea que separa las pestañas, de punta a punta. A la ida (de izquierda a derecha) pasa por delante de la cuenta atrás y de la etiqueta de WhatsApp. A la vuelta salta por encima de la etiqueta de WhatsApp: se agacha para coger impulso, sale estirada y amortigua al caer. Después pasa por detrás de la cuenta atrás. En cada pasada se para dos veces a medio camino, y otra al final, a saludar, señalar, invitar o bailar contenta.
-- **INICIO, en móvil**: en vertical pasea justo debajo de la cuenta atrás. En horizontal no hay hueco y no sale.
+- **INICIO, en móvil**: en vertical pasea junto a la cuenta atrás o justo debajo. Si ahí no cabe (móviles bajos, barra del navegador, letra grande del sistema), pasea sobre la línea de las pestañas, como en el ordenador. En horizontal no hay hueco y no sale.
 - **CONECTA**: ocupa el lugar de la imagen fija. Mira hacia las redes, las señala y saluda de vez en cuando.
 - **MUSEO DIGITAL**: en la esquina inferior izquierda, baila contenta («happy») para llamar la atención y a veces saluda. Al tocarla se abre el terminal.
 

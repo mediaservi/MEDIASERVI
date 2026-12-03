@@ -51,6 +51,7 @@
   --top:calc(70px + var(--safe-t)); --bot:calc(74px + var(--safe-b));
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 body{height:100dvh;touch-action:none}
 a{color:inherit;text-decoration:none}
@@ -104,7 +105,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
 .prog b{display:block;height:100%;width:20%;border-radius:3px;background:linear-gradient(90deg,var(--violet),var(--blue),var(--green));box-shadow:0 0 12px rgba(0,180,255,.6);transition:width .9s cubic-bezier(.7,0,.2,1)}
 .chs{display:flex;justify-content:space-between;gap:6px}
 /* pie de página: el aviso legal, a la vista en todas las secciones */
-.pie{flex:none;height:12px;text-align:center;font:600 10px/12px 'Share Tech Mono',monospace;letter-spacing:.18em;color:#8a879c;white-space:nowrap;text-shadow:0 1px 2px #000,0 0 6px #000}
+.pie{flex:none;height:12px;text-align:center;font:600 min(10px,2.5vw)/12px 'Share Tech Mono',monospace;overflow:hidden;text-overflow:clip;letter-spacing:.18em;color:#8a879c;white-space:nowrap;text-shadow:0 1px 2px #000,0 0 6px #000}
 .pie a{color:#c9c6da;text-decoration:none;padding:6px 4px;margin:-6px -4px}.pie a:hover,.pie a:focus-visible{color:var(--green);outline:none}
 @media (max-width:420px){.pie{letter-spacing:.08em}}@media (max-width:340px){.pie{letter-spacing:.02em}}
 .ch{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;height:34px;border-radius:4px;cursor:pointer;border:1px solid #000;color:#77748a;
@@ -487,7 +488,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
   .arrow{display:none}
   .ch span{display:none}
   .nav{gap:6px}
-  .ch em{font-size:14px}
+  .ch em{font:700 16px/1 'Share Tech Mono',monospace;letter-spacing:.04em}   /* móvil: la letra de puntos (Doto) a este tamaño se emborrona; aquí, monoespaciada nítida */
   .fit{padding:8px 16px}
   .wa{left:50%;right:auto;transform:translateX(-50%);bottom:calc(var(--bot) + 10px)}
   .wa:hover{transform:translateX(-50%)}
@@ -1261,7 +1262,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
   window.__museumLang = () => museumMod && museumMod.then(m => m && m.lang(LANG));
 
   /* ---------- MEVI 3D: paseo en INICIO, gestos en CONECTA y en el museo ---------- */
-  HYD.then(() => import('./assets/mevi3d.js?v=6')).then(m => m.inicia({ abrirTerminal: openTerm })).catch(e => console.warn('mevi3d', e));
+  HYD.then(() => import('./assets/mevi3d.js?v=7')).then(m => m.inicia({ abrirTerminal: openTerm })).catch(e => console.warn('mevi3d', e));
 
   /* ---------- navegación ---------- */
   const chs = document.getElementById('chs'), prog = document.getElementById('prog');

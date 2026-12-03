@@ -181,8 +181,8 @@ export function inicia({ abrirTerminal } = {}) {
   eI.al = () => { const cd = document.getElementById('avcd'); if (!cd) return;
     // ordenador y tablet: anda sobre la línea de las pestañas, de punta a punta (ida por delante, vuelta por detrás)
     const pr = document.querySelector('.nav .prog'), rp = pr && pr.getBoundingClientRect();
-    if (rp && rp.width > 0 && innerWidth > 760 && innerWidth > innerHeight) {
-      const A = Math.round(Math.max(56, Math.min(100, innerHeight * .095)));
+    // móvil: si junto a la cuenta atrás no hay sitio (letra grande del sistema, pantallas bajas…), también pasea sobre la línea de las pestañas
+    const linea = (A) => {
       eI.linea = true; eI.nada = false; fr.style.display = '';
       fr.style.left = Math.round(rp.left) + 'px'; fr.style.width = Math.round(rp.width) + 'px';
       const wa = document.getElementById('wa'), rw = wa && !wa.classList.contains('hide') ? wa.getBoundingClientRect() : null;
@@ -192,8 +192,8 @@ export function inicia({ abrirTerminal } = {}) {
       fr.style.top = Math.round(rp.top + 1 - HC) + 'px'; fr.style.height = HC + 'px';
       eI.seg = [A * .4, rp.width - A * .4]; eI.alto = A;
       if (eI.piv) { eI.piv.scale.setScalar(A); eI.piv.position.y = 0;
-        if (!eI.x0 || eI.x < eI.seg[0] || eI.x > eI.seg[1]) { eI.x0 = 1; eI.x = eI.seg[0]; } }
-      return; }
+        if (!eI.x0 || eI.x < eI.seg[0] || eI.x > eI.seg[1]) { eI.x0 = 1; eI.x = eI.seg[0]; } } };
+    if (rp && rp.width > 0 && innerWidth > 760 && innerWidth > innerHeight) { linea(Math.round(Math.max(56, Math.min(100, innerHeight * .095)))); return; }
     eI.linea = false; eI.wa = null;
     const rs = sInicio.getBoundingClientRect(), rc = cd.getBoundingClientRect(), wa = document.getElementById('wa');
     const rw = wa && !wa.classList.contains('hide') ? wa.getBoundingClientRect() : null;
@@ -216,6 +216,7 @@ export function inicia({ abrirTerminal } = {}) {
     const ancho = o => o.seg[1] - o.seg[0];
     const el = ancho(opc[0]) >= alto * 4 || !opc[1] || ancho(opc[0]) >= ancho(opc[1]) ? opc[0] : opc[1];
     const A = el.alto;
+    if ((ancho(el) < A * 2.2 || A < 44) && rp && rp.width > 0) { linea(Math.round(Math.max(48, Math.min(72, innerHeight * .075)))); return; }
     eI.nada = ancho(el) < A * 2.2; fr.style.display = eI.nada ? 'none' : '';
     fr.style.left = Math.round(rs.left) + 'px'; fr.style.width = Math.round(W) + 'px';
     fr.style.top = Math.round(rs.top + el.top) + 'px'; fr.style.height = (A + 8) + 'px';
