@@ -14,6 +14,13 @@ En el pie, junto a «Aviso legal», el enlace **ACCESOS DIRECTOS** abre una vent
 - Los números de las pestañas de abajo (01–05) van en letra monoespaciada nítida en el móvil; la de puntos se emborronaba a ese tamaño. La web ya no deja que el móvil agrande la letra por su cuenta, y el pie se ajusta para no cortarse.
 - Mevi vuelve a pasear en el móvil aunque no haya hueco junto a la cuenta atrás (ver «Mevi 3D»).
 
+## Sala de premsa (03-12-2026)
+Dos páginas de prensa en catalán, una por juego, con su dossier en PDF (A4) para descargar:
+- `premsa/wonderwalk/`: WONDERWALK, el paseo mágico por el castillo de Cardona y la leyenda de Adalés.
+- `premsa/meviland/`: MEVILAND, el parque mágico de Mevi inspirado en el castillo de Montsoriu.
+
+Cada página lleva la nota de prensa, la ficha del juego, la inspiración, los personajes con retrato, las capturas en alta resolución (se abren a tamaño completo), el contacto de prensa y el botón «Juga-hi ara», que abre el juego en catalán (`?lang=ca`). Estilo común en `premsa/premsa.css`; las imágenes van en `img/` (`.webp` para la web, `.jpg` en 2560 px para descargar, `-p.jpg` para el PDF). Probadas en ordenador, tablet y móvil vertical y horizontal, sin nada que se desborde. Nuevo tipo de letra: Dancing Script (OFL, ver `assets/fonts/LICENCIAS.md`).
+
 ## Aviso legal
 
 Web personal, gratuita y sin publicidad ni ingresos. Aviso legal en [`LEGAL.md`](LEGAL.md), garantías y responsabilidad en [`DISCLAIMER.md`](DISCLAIMER.md), privacidad en [`PRIVACY.md`](PRIVACY.md) y cookies en [`COOKIES.md`](COOKIES.md). Los tipos de letra y three.js se sirven desde este repositorio (`assets/fonts`, `assets/lib`). El enlace «Aviso legal» está en el pie de todas las páginas (portada y `klub/`) y abre un resumen en una ventana de la propia web (`assets/aviso.js`), con enlaces a los cuatro documentos.
