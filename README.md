@@ -7,6 +7,9 @@ Una web de una sola pantalla, en español e inglés, con portada, museo digital 
 ## Accesos directos (27-11-2026)
 En el pie, junto a «Aviso legal», el enlace **ACCESOS DIRECTOS** abre una ventana con la dirección de esta web (resaltada, «Estás aquí»), la de la portada AVHUB y la de cada app: SCREENS, SYSTEMS, ADPOSTER, VJSHOW y MSGAME. Cada línea lleva el nombre (abre la web), la dirección entera para leerla o dictarla y un botón COPIAR. Va en el idioma de la web (en catalán si el navegador lo está); `mediaservi.com/#accesos` la abre directamente. Código en `assets/accesos.js`. Probada en TV, ordenador, tablet y móvil vertical y horizontal; en móviles estrechos el pie aprieta la interletra para que quepa entero.
 
+## Enlace directo al cine del KLUB (03-12-2026)
+`mediaservi.com/klub/#vip` abre la página del KLUB con el pase VIP dorado ya en pantalla, con su polvo de estrellas y el texto «TOCA PARA ENTRAR» («TAP TO ENTER» en inglés). Al tocarlo suena el premio, cae el telón y empieza el vídeo. El toque hace falta porque, sin él, el navegador no deja que el vídeo suene. Sin `#vip`, la página funciona como siempre: el cine secreto se abre manteniendo pulsado el logo 4 segundos.
+
 ## Móvil (03-12-2026)
 - Los números de las pestañas de abajo (01–05) van en letra monoespaciada nítida en el móvil; la de puntos se emborronaba a ese tamaño. La web ya no deja que el móvil agrande la letra por su cuenta, y el pie se ajusta para no cortarse.
 - Mevi vuelve a pasear en el móvil aunque no haya hueco junto a la cuenta atrás (ver «Mevi 3D»).

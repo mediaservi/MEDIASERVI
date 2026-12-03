@@ -123,6 +123,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .teatro.gl .zona{top:calc(var(--bh) * .36)}
 .ticket{position:fixed;inset:0;z-index:15;display:grid;place-items:center;pointer-events:none;visibility:hidden}
 .ticket.on{visibility:visible}
+.ticket.vip{pointer-events:auto;cursor:pointer}.ticket.vip .tk .c i{animation:tkpulso 1.1s ease-in-out infinite}@keyframes tkpulso{50%{opacity:.45}}   /* enlace directo #vip: el pase se toca para entrar */
 .ticket canvas{position:absolute;inset:0;width:100%;height:100%}
 /* billete dorado: aparece cuando ya se puede soltar */
 .tk{--tw:min(80vw,540px,150vh);position:relative;width:var(--tw);aspect-ratio:2.15/1;display:flex;align-items:stretch;color:#3d2903;font-family:"Times New Roman",Georgia,"DejaVu Serif",serif;transform:rotate(-4deg) scale(.4);opacity:0;
@@ -507,6 +508,14 @@ void main(){
       if (!on && !P.length) { cancelAnimationFrame(raf); raf = 0; } }
     return { ver(v, entra) { clearTimeout(tOff); on = v; if (v) { box.classList.add('on'); if (!raf) raf = requestAnimationFrame(tic); } else tOff = setTimeout(() => box.classList.remove('on'), entra ? 950 : 0); } }; })();   // al entrar se queda un instante: el telón cae por delante
   zona(pano, e => matchMedia('(orientation:portrait)').matches || Math.hypot(e.clientX - innerWidth / 2, e.clientY - innerHeight * .53) <= innerHeight * .31, abrirCine, (v, entra) => { TK.ver(v, entra); if (v) premio(); });
+  /* enlace directo al cine: mediaservi.com/klub/#vip (o ?vip) enseña ya el pase VIP; al tocarlo, suena el premio, cae el telón y empieza el vídeo
+     (el toque hace falta: sin él, el navegador no deja que el vídeo suene) */
+  if (/^#vip$/i.test(location.hash) || /[?&]vip\b/i.test(location.search)) {
+    const box = document.getElementById('ticket'), en = document.documentElement.lang === 'en';
+    document.getElementById('tkS').textContent = en ? 'TAP TO ENTER' : 'TOCA PARA ENTRAR';
+    const entra = () => { if (!box.classList.contains('vip')) return; box.classList.remove('vip'); box.removeEventListener('click', entra); premio(); setTimeout(() => { TK.ver(false, true); abrirCine(); }, 450); };
+    setTimeout(() => { box.classList.add('vip'); box.setAttribute('role', 'button'); box.tabIndex = 0; TK.ver(true); box.addEventListener('click', entra); box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); entra(); } }); try { box.focus({ preventScroll: true }); } catch (e) {} }, 900);
+  }
 })();
 </script>
 </body>
