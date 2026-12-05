@@ -1,5 +1,8 @@
 /* MEVI 3D · mascota animada de mediaservi.com
-   Un solo modelo (assets/3d/mevi.glb: malla con esqueleto y 7 animaciones: reposo, andar, senala, invita, saluda, feliz, salta)
+   Un solo modelo (assets/3d/mevi.glb: malla con esqueleto y 23 animaciones: reposo, andar, senala, invita, saluda, feliz, salta
+   y los 16 gestos de MSGAME: asiente, timida, aburrida, aplaude, emocion, contenta, rie, mira, triste, niega, duda, baila, sorpresa,
+   habla, habla2, balancea). Se comporta como un personaje: saca los gestos de una bolsa sin repetir, pone la cara de cada gesto,
+   hace pequeños gestos de espera, reacciona al pasar el ratón y se aburre si nadie toca nada (y se sorprende cuando vuelves).
    repartido en tres escenarios:
    · INICIO  → pequeña, paseando por la franja de la cuenta atrás y haciendo gestitos (pasa por detrás de los números)
    · CONECTA → en lugar de la imagen fija: señala las opciones y saluda de vez en cuando
@@ -15,8 +18,39 @@ const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rnd = (a, b) => a + Math.random() * (b - a);
 const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
 
+/* --- personaje: bolsas de gestos, caras y atención del visitante --- */
+// cada gesto con su forma de hacerse (veces, tope de segundos) y la cara que pone (ojos: 0 estrella, 2 felices, 3 sorpresa; boca 3 = «O»)
+const GES = {
+  saluda: { veces: 3, fade: .2 }, feliz: { max: 4.5, ojos: 2 }, senala: {}, invita: {}, asiente: { max: 2.6 }, timida: { max: 3.2 },
+  aburrida: { max: 4.5 }, aplaude: { max: 3.2, ojos: 2 }, emocion: { max: 3.2, ojos: 2 }, contenta: { max: 4, ojos: 2 }, rie: { max: 3.2, ojos: 2, boca: 2 },
+  mira: { max: 3.6 }, triste: { max: 3.5 }, niega: { max: 2.6 }, duda: { max: 2.6 }, baila: { max: 5, ojos: 2 }, sorpresa: { max: 2.4, ojos: 3, boca: 3 },
+  habla: { max: 4.2, habla: 1 }, habla2: { max: 4.2, habla: 1 }, balancea: { max: 3.6 }
+};
+// bolsa: baraja los gestos y los saca sin repetir hasta vaciarla (y nunca dos iguales seguidos)
+function bolsa(lista) { let b = [], ult = null;
+  return () => { if (!b.length) { b = lista.slice().sort(() => Math.random() - .5); if (b[0] === ult && b.length > 1) b.push(b.shift()); } return ult = b.shift(); }; }
+const ABURRE = bolsa(['aburrida', 'balancea', 'mira', 'duda', 'aburrida', 'timida']);   // nadie toca nada: se aburre
+const ESPERA = bolsa(['balancea', 'mira', 'balancea', 'asiente']);                    // gestitos de espera, sin moverse del sitio
+// atención: si el visitante no mueve nada en 25 s, Mevi se aburre; cuando vuelve, se sorprende y le saluda
+let ultAct = performance.now(), regreso = 0;
+const ocioso = () => performance.now() - ultAct > 25000;
+for (const ev of ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll']) addEventListener(ev, () => { if (ocioso()) regreso++; ultAct = performance.now(); }, { passive: true, capture: true });
+// el próximo gesto: primero lo que se le pida (pasar el ratón), luego la sorpresa de tu vuelta, si no hay nadie se aburre, y si no, su bolsa
+function elige(e, b) {
+  if (e.pide) { const n = e.pide; e.pide = null; return n; }
+  if (e.reg !== regreso) { e.reg = regreso; e.pide = 'saluda'; return 'sorpresa'; }
+  return ocioso() ? ABURRE() : b();
+}
+async function haz(e, n, frente = true) { const o = GES[n] || {};
+  if (frente) await e.gira(0, .4);
+  await e.pon(n, { fade: o.fade ?? .3, veces: o.veces ?? 1, max: o.max ?? 4 });
+  e.pon('reposo', { fade: .35 });
+}
+// espera «viva»: casi siempre quieta y respirando, a veces cambia el peso de pierna o mira alrededor
+async function vive(e, seg) { if (seg > 2.2 && Math.random() < .45) { const t = e.reloj; await haz(e, ocioso() ? ABURRE() : ESPERA(), false); seg -= e.reloj - t; } if (seg > 0) await e.espera(seg); }
+
 let base = null;
-const cargar = () => base || (base = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('assets/3d/mevi.glb?v=5').then(g => {
+const cargar = () => base || (base = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('assets/3d/mevi.glb?v=6').then(g => {
   // «vuelo»: el tramo en el aire del salto (piernas recogidas), sin el desplazamiento de cadera; la parábola la pone el guion
   const sl = g.animations.find(c => c.name === 'salta');
   if (sl) { const v = THREE.AnimationUtils.subclip(sl, 'vuelo', 23, 35, 30), an = g.animations.find(c => c.name === 'andar');
@@ -44,7 +78,7 @@ class Escena {
     const d = new THREE.DirectionalLight(0xffffff, 1.6); d.position.set(1.5, 3, 4); s.add(d);
     const t = new THREE.DirectionalLight(0xc89bff, 1.1); t.position.set(-2, 2, -3); s.add(t);
     this.cam = orto ? new THREE.OrthographicCamera(0, 1, 1, 0, -50, 50) : new THREE.PerspectiveCamera(26, 1, .1, 50);
-    this.reloj = 0; this.tareas = []; this.x = 0; this.giro = giro; this.giroObj = giro; this.listo = false;
+    this.reloj = 0; this.reg = regreso; this.tareas = []; this.x = 0; this.giro = giro; this.giroObj = giro; this.listo = false;
   }
   async monta(g) {
     const m = this.m = clone(g.scene); m.traverse(o => { if (o.isMesh) o.material = o.material.clone(); });
@@ -70,19 +104,22 @@ class Escena {
   }
   /* --- herramientas del guion (van con el reloj del escenario: si no se ve, se para) --- */
   espera(seg) { return new Promise(res => this.tareas.push({ fin: this.reloj + seg, res })); }
-  pon(n, { fade = .3, veces = 1, ritmo = 1, max = 99 } = {}) { if (this.cara) this.cara.gesto = n === 'feliz' ? 2 : 0;   // contenta: ojos felices
+  pon(n, { fade = .3, veces = 1, ritmo = 1, max = 99 } = {}) { const o = GES[n] || {};   // cada gesto pone su cara (ojos, boca, hablar)
+    if (this.cara) this.cara.gesto = o.ojos || 0; this.bocaG = o.boca ?? 2; this.hablaG = !!o.habla;
     const a = this.acc[n]; if (!a) return this.espera(0);
     a.reset(); a.timeScale = ritmo; a.setEffectiveWeight(1);
     if (n === 'reposo' || n === 'andar' || n === 'vuelo' || n === 'impulso') a.setLoop(THREE.LoopRepeat, Infinity); else { a.setLoop(THREE.LoopRepeat, veces); a.clampWhenFinished = true; }
     a.play(); if (this.act && this.act !== a) this.act.crossFadeTo(a, fade, false); this.act = a;
     return this.espera(n === 'reposo' || n === 'andar' || n === 'vuelo' || n === 'impulso' ? 0 : Math.max(0, Math.min(max, a.getClip().duration * veces / ritmo) - fade));
   }
+  // reacción inmediata (pasar el ratón): corta lo que esté haciendo y el guion pasa directo a ese gesto
+  reacciona(n) { this.pide = n; for (const t of this.tareas.splice(0)) t.res(); }
   gira(ang, seg = .4) { this.g0 = this.giro; this.giroObj = ang; this.gT = 0; this.gD = seg; return this.espera(seg); }
   paso(dt) {
     this.reloj += dt;
     for (let i = this.tareas.length; i--;) if (this.reloj >= this.tareas[i].fin) this.tareas.splice(i, 1)[0].res();
     if (this.gD) { this.gT += dt; const k = Math.min(1, this.gT / this.gD); this.giro = this.g0 + (this.giroObj - this.g0) * ease(k); if (k >= 1) this.gD = 0; }
-    this.piv.rotation.y = this.giro; this.mx.update(dt); this.mueve?.(dt); if (this.cara) this.cara.parpa(this.reloj);
+    this.piv.rotation.y = this.giro; this.mx.update(dt); this.mueve?.(dt); if (this.cara) { this.cara.parpa(this.reloj); if (this.hablaG) this.cara.habla(this.reloj, true); else this.cara.boca(this.bocaG ?? 2); }
     this.r.render(this.s, this.cam);
   }
 }
@@ -92,8 +129,9 @@ class Escena {
 const capa = (e, delante) => e.el.classList.toggle('delante', delante);
 async function anda(e, obj) {
   const dir = Math.sign(obj - e.x) || 1;
-  e.pon('andar', { fade: .25 }); await e.gira(dir * Math.PI / 2, .35);
-  e.vel = dir * e.alto * .62; e.meta = obj; await new Promise(res => e.llega = res); e.vel = 0;
+  const k = rnd(.88, 1.12);   // cada paseo a su ritmo, con los pasos acompasados a la velocidad
+  e.pon('andar', { fade: .25, ritmo: k }); await e.gira(dir * Math.PI / 2, .35);
+  e.vel = dir * e.alto * .62 * k; e.meta = obj; await new Promise(res => e.llega = res); e.vel = 0;
 }
 // salto por encima de un obstáculo (el cartel de WhatsApp): se agacha para coger impulso, sale estirada,
 // vuela en parábola y amortigua al caer (aplastar y estirar, como en los dibujos animados)
@@ -104,14 +142,12 @@ async function salta(e, obj) {
   await new Promise(res => e.salto.fin = res);
   e.pon('andar', { fade: .2 });
 }
+// INICIO: lo que hace al pararse (bolsa sin repetir; saludar e invitar salen más)
+const B_INICIO = bolsa(['saluda', 'invita', 'senala', 'feliz', 'aplaude', 'contenta', 'baila', 'rie', 'mira', 'asiente', 'emocion', 'timida', 'saluda', 'invita', 'balancea']);
 async function gesto(e) {
-  e.pon('reposo', { fade: .3 }); await e.gira(0, .45);
-  const r = Math.random();
-  if (r < .4) await e.pon('saluda', { veces: 3, fade: .2 });
-  else if (r < .6) await e.pon('feliz', { fade: .3, max: 4.5 });
-  else if (r < .8) await e.pon('senala', { fade: .3 });
-  else await e.pon('invita', { fade: .3 });
-  e.pon('reposo', { fade: .35 }); await e.espera(rnd(.8, 1.8));
+  e.pon('reposo', { fade: .3 });
+  await haz(e, elige(e, B_INICIO)); if (e.pide) await haz(e, elige(e, B_INICIO));
+  await vive(e, rnd(.8, 2));
 }
 async function paseo(e) {
   e.pon('reposo'); await e.espera(rnd(.6, 1.4));
@@ -135,34 +171,33 @@ async function paseo(e) {
     capa(e, false);
     const [a, b] = e.seg, H = e.alto, L = b - a;
     let obj = rnd(a, b); if (Math.abs(obj - e.x) < L * .3) obj = e.x < a + L / 2 ? rnd(a + L * .6, b) : rnd(a, a + L * .4);
-    const dir = Math.sign(obj - e.x) || 1;
-    e.pon('andar', { fade: .25 }); await e.gira(dir * Math.PI / 2, .35);
-    e.vel = dir * H * .62; e.meta = obj;
-    await new Promise(res => e.llega = res);
-    e.vel = 0; e.pon('reposo', { fade: .3 }); await e.gira(0, .45);
-    const r = Math.random();
-    if (r < .4) await e.pon('saluda', { veces: 3, fade: .2 });
-    else if (r < .6) await e.pon('invita', { fade: .3 });
-    else if (r < .75) await e.pon('senala', { fade: .3 });
-    e.pon('reposo', { fade: .35 }); await e.espera(rnd(1.2, 3));
+    await anda(e, obj); if (e.linea) continue;
+    e.pon('reposo', { fade: .3 });
+    if (Math.random() < .8) await haz(e, elige(e, B_INICIO)); else await e.gira(0, .45);
+    await vive(e, rnd(1.2, 3));
   }
 }
 // CONECTA: mira hacia las redes y las señala; de vez en cuando saluda de frente
+// (te «cuenta» las redes hablando, asiente, invita y, de vez en cuando, saluda de frente; al pasar el ratón por una red, la señala)
+const B_CONECTA = bolsa(['senala', 'habla', 'senala', 'habla2', 'asiente', 'invita', 'saluda', 'contenta', 'senala', 'duda']);
 async function conecta(e) {
-  e.pon('reposo'); let n = 0;
+  e.pon('reposo');
   for (;;) {
-    await e.espera(rnd(1.8, 3.2));
-    if (++n % 3 === 0) { await e.gira(0, .45); await e.pon('saluda', { veces: 4, fade: .2 }); e.pon('reposo', { fade: .35 }); await e.espera(.6); await e.gira(e.giroBase, .5); }
-    else { await e.pon('senala', { fade: .3 }); e.pon('reposo', { fade: .4 }); }
+    await vive(e, rnd(1.4, 2.8));
+    const n = elige(e, B_CONECTA), hacia = n === 'senala' || n === 'invita';   // señalar e invitar, mirando a las redes; lo demás, de frente
+    if (!hacia) await e.gira(0, .45);
+    await e.pon(n, { fade: GES[n]?.fade ?? .3, veces: n === 'saluda' ? 4 : 1, max: GES[n]?.max ?? 4 }); e.pon('reposo', { fade: .4 });
+    if (e.giro !== e.giroBase) { await e.espera(.4); await e.gira(e.giroBase, .5); }
   }
 }
 // MUSEO: baila contenta («happy») para llamar la atención; alguna vez saluda
+// (al pasar el ratón por encima se emociona; si la tocas abre el terminal)
+const B_MUSEO = bolsa(['feliz', 'baila', 'saluda', 'aplaude', 'invita', 'emocion', 'contenta', 'rie', 'baila', 'saluda']);
 async function museo(e) {
-  e.pon('reposo'); let n = 0;
+  e.pon('reposo');
   for (;;) {
-    await e.espera(rnd(1, 2.2));
-    if (++n % 4 === 0) { await e.gira(0, .4); await e.pon('saluda', { veces: 3, fade: .2 }); e.pon('reposo', { fade: .3 }); await e.gira(e.giroBase, .45); }
-    else { await e.pon('feliz', { fade: .35, max: 5 }); e.pon('reposo', { fade: .45 }); await e.espera(rnd(.8, 1.6)); }
+    await vive(e, rnd(1, 2.2));
+    await haz(e, elige(e, B_MUSEO)); await e.gira(e.giroBase, .45);
   }
 }
 
@@ -241,6 +276,10 @@ export function inicia({ abrirTerminal } = {}) {
   const caja = sConecta.querySelector('.mevi');
   if (caja) { const eC = new Escena(caja, { activo: () => sConecta.classList.contains('on'), guion: conecta });
     eC.al = () => { const lado = getComputedStyle(caja.parentElement).flexDirection === 'row'; eC.giroBase = lado ? .55 : 0; if (!eC.gD) eC.giro = eC.giroObj = eC.giroBase; };
+    // al pasar el ratón por una red, Mevi la señala (y si es por ella misma, se pone tímida)
+    sConecta.addEventListener('pointerover', ev => { const t = ev.target; if (ev.pointerType !== 'mouse') return;
+      if (caja.contains(t)) { if (!eC.pideT || eC.reloj - eC.pideT > 4) { eC.reacciona('timida'); eC.pideT = eC.reloj; } }
+      else if (t.closest('a') && (!eC.pideT || eC.reloj - eC.pideT > 3)) { eC.reacciona(Math.random() < .7 ? 'senala' : 'asiente'); eC.pideT = eC.reloj; } });
     escenas.push(eC); }
 
   // MUSEO: esquina inferior izquierda, encima de la sala 3D
@@ -249,6 +288,7 @@ export function inicia({ abrirTerminal } = {}) {
   const eM = new Escena(esq, { activo: () => sMuseo.classList.contains('on') && museumEl && museumEl.classList.contains('on'), guion: museo, giro: .45 });
   eM.giroBase = .45; esq.addEventListener('click', () => abrirTerminal && abrirTerminal());
   esq.addEventListener('keydown', ev => { if (ev.key === 'Enter') abrirTerminal && abrirTerminal(); });
+  esq.addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse' && (!eM.pideT || eM.reloj - eM.pideT > 5)) { eM.reacciona(Math.random() < .5 ? 'emocion' : 'sorpresa'); eM.pideT = eM.reloj; } });
   escenas.push(eM);
 
   addEventListener('resize', () => escenas.forEach(e => e.mide()));
