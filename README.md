@@ -1,5 +1,12 @@
 # MEDIASERVI
 
+**Versión actual: v1.0** · historial en [`CHANGELOG.md`](CHANGELOG.md)
+
+## Cambios de la versión actual (v1.0)
+- **Primera versión numerada de la web.**
+- **Pie igual que en todas las apps:** la línea sale del panel AVHUB ADMIN («MEDIASERVI v1.0 …», en el idioma de la página), seguida del aviso legal propio de mediaservi.com y de los accesos directos. Portada y KLUB. En el móvil pasa a dos líneas para no cortarse.
+- `assets/credito.js`: el módulo común del pie; aquí no abre el aviso de las apps (el de la web lo abre `aviso.js`) y descarta textos con etiquetas.
+
 **[mediaservi.com](https://mediaservi.com)** — web de MEDIASERVI (Barcelona): proyectos audiovisuales, pantallas LED, gaming y experiencias.
 
 Una web de una sola pantalla, en español e inglés, con portada, museo digital en 3D, parques temáticos y experiencias favoritas, redes de contacto y cómo llegar (solo con cita previa).

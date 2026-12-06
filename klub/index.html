@@ -41,6 +41,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 /* pie de página: el aviso legal */
 .pie{position:fixed;left:0;right:0;bottom:calc(3px + env(safe-area-inset-bottom,0px));z-index:9;height:10px;text-align:center;font:600 9px/10px "Share Tech Mono",monospace;letter-spacing:.18em;color:#8a8794;white-space:nowrap;pointer-events:none;text-shadow:0 1px 2px #000}
+@media (max-width:760px){.pie{height:auto;white-space:normal;line-height:11px;text-wrap:balance;letter-spacing:.06em}}
 .pie a{pointer-events:auto;color:#b9b6c6;text-decoration:none;padding:6px 4px;margin:-6px -4px}.pie a:hover,.pie a:focus-visible{color:#e9c967;outline:none}
 /* cabecera */
 .top{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 0}
@@ -165,7 +166,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <a class="pill" href="../#conecta" id="back">← VOLVER</a>
   </div>
 </header>
-<footer class="pie">mediaservi.com · <a href="https://github.com/mediaservi/MEDIASERVI/blob/main/LEGAL.md" target="_blank" rel="noopener" data-aviso="" id="avisoL">AVISO LEGAL</a></footer>
+<footer class="pie"><span class="cred" id="msCred">MEDIASERVI v1.0 · mediaservi.com</span> · <a href="https://github.com/mediaservi/MEDIASERVI/blob/main/LEGAL.md" target="_blank" rel="noopener" data-aviso="" id="avisoL">AVISO LEGAL</a></footer>
 <div class="modal" id="modal">
   <form class="box" id="box" autocomplete="off">
     <h2><svg viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v4H5v13h14V10h-2V6a5 5 0 0 0-5-5zm-3 9V6a3 3 0 1 1 6 0v4z"/></svg>KLUB</h2>
@@ -268,6 +269,10 @@ void main(){
 </script>
 <audio id="bgm" src="../assets/audio/jazzklub.mp3" loop preload="auto" autoplay></audio>
 <script src="../assets/aviso.js?v=1"></script>
+<script src="../assets/credito.js?v=1.0"></script>
+<script>/* 06-12-2026 · v1.0 · el pie sale del panel AVHUB ADMIN como en todas las apps (solo cambian la app y la versión); el aviso legal es el propio de mediaservi.com (aviso.js) */
+(function () { var MS_VERSION = '1.0', c = document.getElementById('msCred'); if (!c || !window.AVCREDITO) return; var pinta = function () { c.innerHTML = AVCREDITO.html('MEDIASERVI', MS_VERSION, document.documentElement.lang, { sinAviso: true }); }; pinta(); AVCREDITO.alCambiar(pinta); })();
+</script>
 <script>
 (() => {
   const bgm = document.getElementById('bgm'), sndBtn = document.getElementById('sndBtn'), VOL = [0, .12, .4];
