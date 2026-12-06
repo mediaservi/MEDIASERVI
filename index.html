@@ -582,10 +582,11 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
   <div class="badge" id="badge" role="link" tabindex="0" aria-label="mediaservi.com"><img src="assets/logos/mediaservi-badge.svg" alt="MEDIASERVI"></div>
   <div class="hud">
     <button class="sndb" id="sndBtn" aria-label="Volumen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M3 9v6h4l5 4V5L7 9z"/><path class="w1" d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="w2" d="M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="lv"><i></i><i></i><i></i></span></button>
-    <div class="langb"><button id="langBtn" aria-haspopup="true" title="Idioma / Language"><span class="ic-lang"></span><span id="langCur">ES</span></button>
+    <div class="langb"><button id="langBtn" aria-haspopup="true" title="Idioma / Language / Idioma"><span class="ic-lang"></span><span id="langCur">ES</span></button>
       <div class="langm" id="langMenu">
         <button data-l="es"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>Español</button>
         <button data-l="en"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6"/><path d="M15 0V20M0 10H30" stroke="#c8102e" stroke-width="3.4"/></svg>English</button>
+        <button data-l="ca"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fcdd09"/><path d="M0 3.33H30M0 7.78H30M0 12.22H30M0 16.67H30" stroke="#da121a" stroke-width="2.22"/></svg>Català</button>
       </div></div>
   </div>
 </header>
@@ -594,30 +595,30 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
 <main class="deck" id="deck">
 
   <!-- INICIO -->
-  <section class="slide" id="inicio" data-es="INICIO" data-en="HOME">
+  <section class="slide" id="inicio" data-es="INICIO" data-en="HOME" data-ca="INICI">
     <div class="fit">
       <div class="home">
         <a class="face" data-in style="--i:0" href="https://www.linkedin.com/in/joseptarroja/" target="_blank" rel="noopener" aria-label="LinkedIn de Josep"><img src="assets/img/josep.webp" alt="Josep, autor de mediaservi.com" width="1049" height="1000" fetchpriority="high"><span class="li">in</span></a>
         <div class="mlogo" data-in style="--i:1"><img src="assets/logos/mediaservi-logo-metacrilato.webp" alt="MEDIASERVI.com" width="1300" height="168"><span class="shine" aria-hidden="true"></span></div>
         <a class="avh" data-in style="--i:2" href="https://avhub.mediaservi.com/"><img src="assets/logos/avhub-logo.svg" alt="AVHUB" width="2978" height="1817">
-          <span class="cd" id="avcd"><span><b>000</b><i data-t="DÍAS|DAYS"></i></span><span><b>00</b><i data-t="HORAS|HOURS"></i></span><span><b>00</b><i>MIN</i></span><span><b>00</b><i data-t="SEG|SEC"></i></span></span></a>
+          <span class="cd" id="avcd"><span><b>000</b><i data-t="DÍAS|DAYS|DIES"></i></span><span><b>00</b><i data-t="HORAS|HOURS|HORES"></i></span><span><b>00</b><i>MIN</i></span><span><b>00</b><i data-t="SEG|SEC|SEG"></i></span></span></a>
       </div>
     </div>
   </section>
 
   <!-- MUSEO DIGITAL -->
-  <section class="slide" id="museo" data-es="MUSEO DIGITAL" data-en="DIGITAL MUSEUM">
+  <section class="slide" id="museo" data-es="MUSEO DIGITAL" data-en="DIGITAL MUSEUM" data-ca="MUSEU DIGITAL">
     <div class="fit">
-      <div class="head"><h2 class="h2" data-in style="--i:1" data-t="Museo <span>digital</span>|Digital <span>museum</span>"></h2></div>
+      <div class="head"><h2 class="h2" data-in style="--i:1" data-t="Museo <span>digital</span>|Digital <span>museum</span>|Museu <span>digital</span>"></h2></div>
       <div class="g4" id="projs"></div>
     </div>
     <div class="museum" id="museum">
-      <div class="hudtx" id="hudtx" role="button" tabindex="0"><b class="ln" data-t="BIENVENIDO AL MUSEO DIGITAL|WELCOME TO THE DIGITAL MUSEUM"></b><span class="ln">. . .</span><span class="ln" data-t="PULSA PARA ENTRAR Y <i>ESCOGE TU OPCIÓN</i>|PRESS TO ENTER AND <i>CHOOSE YOUR OPTION</i>"></span></div>
+      <div class="hudtx" id="hudtx" role="button" tabindex="0"><b class="ln" data-t="BIENVENIDO AL MUSEO DIGITAL|WELCOME TO THE DIGITAL MUSEUM|BENVINGUT AL MUSEU DIGITAL"></b><span class="ln">. . .</span><span class="ln" data-t="PULSA PARA ENTRAR Y <i>ESCOGE TU OPCIÓN</i>|PRESS TO ENTER AND <i>CHOOSE YOUR OPTION</i>|PREM PER ENTRAR I <i>TRIA LA TEVA OPCIÓ</i>"></span></div>
     </div>
   </section>
 
   <!-- FAVORITOS -->
-  <section class="slide" id="favoritos" data-es="FAVORITOS" data-en="FAVOURITES">
+  <section class="slide" id="favoritos" data-es="FAVORITOS" data-en="FAVOURITES" data-ca="PREFERITS">
     <div class="cine">
       <div class="logos" data-in style="--i:1"><div class="ltrack" id="ltrack"></div></div>
       <button class="globe" id="globe" data-in style="--i:1" aria-label="Mapa"><span class="gblur"></span><canvas width="128" height="128"></canvas></button>
@@ -632,14 +633,14 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
         </div>
       </div>
       <div class="crawl" data-in style="--i:3"><div class="cv"><div class="ctrack" id="ctrack"></div></div></div>
-      <p class="legal" data-in style="--i:4" data-t="enlaces a marcas comerciales registradas por sus respectivos propietarios de algunas de nuestras experiencias {H} favoritas|links to trademarks registered by their respective owners of some of our {H} favourite experiences"></p>
+      <p class="legal" data-in style="--i:4" data-t="enlaces a marcas comerciales registradas por sus respectivos propietarios de algunas de nuestras experiencias {H} favoritas|links to trademarks registered by their respective owners of some of our {H} favourite experiences|enllaços a marques comercials registrades pels seus respectius propietaris d’algunes de les nostres experiències {H} preferides"></p>
     </div>
   </section>
 
   <!-- CONECTA -->
-  <section class="slide" id="conecta" data-es="CONECTA" data-en="CONNECT">
+  <section class="slide" id="conecta" data-es="CONECTA" data-en="CONNECT" data-ca="CONNECTA">
     <div class="fit">
-      <div class="head"><p class="kick" data-in style="--i:0">SOCIAL · LINKS</p><h2 class="h2" data-in style="--i:1" data-t="Conecta con <span>mediaservi</span>|Connect with <span>mediaservi</span>"></h2></div>
+      <div class="head"><p class="kick" data-in style="--i:0">SOCIAL · LINKS</p><h2 class="h2" data-in style="--i:1" data-t="Conecta con <span>mediaservi</span>|Connect with <span>mediaservi</span>|Connecta amb <span>mediaservi</span>"></h2></div>
       <div class="cx">
         <div class="mevi" data-in style="--i:2"><img data-src="assets/img/mevi.webp" alt="MEVI" width="350" height="500"></div>
         <div class="g4s" id="social"></div>
@@ -648,19 +649,19 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
   </section>
 
   <!-- CÓMO LLEGAR -->
-  <section class="slide" id="como-llegar" data-es="CÓMO LLEGAR" data-en="FIND US">
+  <section class="slide" id="como-llegar" data-es="CÓMO LLEGAR" data-en="FIND US" data-ca="COM ARRIBAR-HI">
     <div class="fit">
-      <div class="head"><h2 class="h2" data-in style="--i:0" data-t="Cómo <span>llegar?</span>|How to <span>get here?</span>"></h2>
-        <p class="warn" data-in style="--i:1" data-t="⚠️ Solo se atiende con cita previa concertada|⚠️ By prior appointment only"></p></div>
+      <div class="head"><h2 class="h2" data-in style="--i:0" data-t="Cómo <span>llegar?</span>|How to <span>get here?</span>|Com <span>arribar-hi?</span>"></h2>
+        <p class="warn" data-in style="--i:1" data-t="⚠️ Solo se atiende con cita previa concertada|⚠️ By prior appointment only|⚠️ Només s’atén amb cita prèvia concertada"></p></div>
       <div class="where">
         <div class="acc">
-          <div class="card" data-in style="--i:2;--c:var(--green)"><span class="t"><i></i><span data-t="ACCESO PEATONAL|PEDESTRIAN ACCESS"></span></span>
+          <div class="card" data-in style="--i:2;--c:var(--green)"><span class="t"><i></i><span data-t="ACCESO PEATONAL|PEDESTRIAN ACCESS|ACCÉS PER A VIANANTS"></span></span>
             <div class="ped">
               <div class="txt">
-                <p class="pre" data-t="Pasaje en|Passage at"></p>
+                <p class="pre" data-t="Pasaje en|Passage at|Passatge al"></p>
                 <p class="addr">Carrer de l'Agricultura, 273</p>
-                <ol class="steps"><li data-v="0"><b>1</b><span data-t="Entra por la <em>puerta del pasaje</em>|Go in through the <em>passage gate</em>"></span></li><li data-v="1"><b>2</b><span data-t="En los <em>TIMBRES LOCALES</em> pulsa <em>MEDIASERVI</em>|At the <em>TIMBRES LOCALES</em> panel press <em>MEDIASERVI</em>"></span></li></ol>
-                <div class="btns"><a class="mp" href="https://www.google.com/maps/search/?api=1&query=Carrer+de+l'Agricultura+273+Barcelona" target="_blank" rel="noopener" data-t="ABRIR EN MAPS ↗|OPEN IN MAPS ↗"></a><a class="mp" href="https://www.google.com/maps/dir/?api=1&destination=Carrer+de+l'Agricultura+273+Barcelona" target="_blank" rel="noopener" data-t="RUTA HASTA AQUÍ ↗|DIRECTIONS ↗"></a></div>
+                <ol class="steps"><li data-v="0"><b>1</b><span data-t="Entra por la <em>puerta del pasaje</em>|Go in through the <em>passage gate</em>|Entra per la <em>porta del passatge</em>"></span></li><li data-v="1"><b>2</b><span data-t="En los <em>TIMBRES LOCALES</em> pulsa <em>MEDIASERVI</em>|At the <em>TIMBRES LOCALES</em> panel press <em>MEDIASERVI</em>|Al tauler <em>TIMBRES LOCALES</em> prem <em>MEDIASERVI</em>"></span></li></ol>
+                <div class="btns"><a class="mp" href="https://www.google.com/maps/search/?api=1&query=Carrer+de+l'Agricultura+273+Barcelona" target="_blank" rel="noopener" data-t="ABRIR EN MAPS ↗|OPEN IN MAPS ↗|OBRE A MAPS ↗"></a><a class="mp" href="https://www.google.com/maps/dir/?api=1&destination=Carrer+de+l'Agricultura+273+Barcelona" target="_blank" rel="noopener" data-t="RUTA HASTA AQUÍ ↗|DIRECTIONS ↗|RUTA FINS AQUÍ ↗"></a></div>
               </div>
               <div class="view" id="view">
                 <div class="ph" data-iw="780" data-ih="894" data-box="68.97,40.49,85,58.28" data-bg="assets/img/puerta.webp" style="background-position:80% 50%;transform-origin:77% 49%;--z:1.55"><span class="hl"></span></div>
@@ -669,39 +670,39 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
                 <span class="dots"><i></i><i></i></span>
               </div>
             </div></div>
-          <div class="card" data-in style="--i:3;--c:var(--amber)"><span class="t"><i></i><span data-t="ACCESO VEHÍCULOS (PREVIO AVISO)|VEHICLE ACCESS (PRIOR NOTICE)"></span></span>
+          <div class="card" data-in style="--i:3;--c:var(--amber)"><span class="t"><i></i><span data-t="ACCESO VEHÍCULOS (PREVIO AVISO)|VEHICLE ACCESS (PRIOR NOTICE)|ACCÉS VEHICLES (AVÍS PREVI)"></span></span>
             <div class="ped"><div class="txt">
-            <p class="pre" data-t="Pasaje en|Passage at"></p>
+            <p class="pre" data-t="Pasaje en|Passage at|Passatge al"></p>
             <p class="addr">Carrer Treball, 246</p>
-            <ol class="steps"><li><b>!</b><span data-t="Avisa antes de venir: <em>previo aviso</em>|Let us know first: <em>prior notice</em>"></span></li><li><b>⌂</b><span data-t="<em>Reja</em> entre Lidl y la Tienda Scum|<em>Gate</em> between Lidl and the Scum shop"></span></li></ol>
-            <div class="btns"><a class="mp" href="https://www.google.com/maps/search/?api=1&query=Carrer+del+Treball+246+Barcelona" target="_blank" rel="noopener" data-t="ABRIR EN MAPS ↗|OPEN IN MAPS ↗"></a><a class="mp" href="https://www.google.com/maps/dir/?api=1&destination=Carrer+del+Treball+246+Barcelona" target="_blank" rel="noopener" data-t="RUTA HASTA AQUÍ ↗|DIRECTIONS ↗"></a></div></div>
-            <div class="view vview" id="vview" hidden><div class="ph on" data-bg="assets/img/accesovehiculos.png" style="background-position:50% 50%;--z:1.25"></div><span class="tag" style="color:var(--amber)" data-t="ACCESO COCHE|CAR ACCESS"></span></div>
+            <ol class="steps"><li><b>!</b><span data-t="Avisa antes de venir: <em>previo aviso</em>|Let us know first: <em>prior notice</em>|Avisa abans de venir: <em>avís previ</em>"></span></li><li><b>⌂</b><span data-t="<em>Reja</em> entre Lidl y la Tienda Scum|<em>Gate</em> between Lidl and the Scum shop|<em>Reixa</em> entre el Lidl i la botiga Scum"></span></li></ol>
+            <div class="btns"><a class="mp" href="https://www.google.com/maps/search/?api=1&query=Carrer+del+Treball+246+Barcelona" target="_blank" rel="noopener" data-t="ABRIR EN MAPS ↗|OPEN IN MAPS ↗|OBRE A MAPS ↗"></a><a class="mp" href="https://www.google.com/maps/dir/?api=1&destination=Carrer+del+Treball+246+Barcelona" target="_blank" rel="noopener" data-t="RUTA HASTA AQUÍ ↗|DIRECTIONS ↗|RUTA FINS AQUÍ ↗"></a></div></div>
+            <div class="view vview" id="vview" hidden><div class="ph on" data-bg="assets/img/accesovehiculos.png" style="background-position:50% 50%;--z:1.25"></div><span class="tag" style="color:var(--amber)" data-t="ACCESO COCHE|CAR ACCESS|ACCÉS COTXE"></span></div>
             </div></div>
         </div>
         <div class="map" data-in style="--i:4"><iframe title="Mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-src="https://maps.google.com/maps?q=Carrer%20de%20l'Agricultura%20273%2C%20Barcelona&z=16&output=embed"></iframe><span class="pin">◉ MEDIASERVI</span></div>
       </div>
-      <div class="row" data-in style="--i:5"><a class="cita" href="https://wa.me/JosepTarroja" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-t="PEDIR CITA|BOOK A VISIT"></span></a></div>
+      <div class="row" data-in style="--i:5"><a class="cita" href="https://wa.me/JosepTarroja" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-t="PEDIR CITA|BOOK A VISIT|DEMANA CITA"></span></a></div>
     </div>
   </section>
 </main>
 
 <div class="term" id="term" role="dialog" aria-modal="true">
   <div class="tw">
-    <div class="th"><span>▣</span><b data-t="TERMINAL · MUSEO DIGITAL|TERMINAL · DIGITAL MUSEUM"></b><button id="termX" data-t="CERRAR ✕|CLOSE ✕"></button></div>
-    <p class="ts" data-t="ESCOGE TU OPCIÓN ▸ LA EXPERIENCIA SE ABRIRÁ EN LA PANTALLA HOLOGRÁFICA|CHOOSE YOUR OPTION ▸ THE EXPERIENCE WILL OPEN ON THE HOLOGRAPHIC SCREEN"></p>
+    <div class="th"><span>▣</span><b data-t="TERMINAL · MUSEO DIGITAL|TERMINAL · DIGITAL MUSEUM|TERMINAL · MUSEU DIGITAL"></b><button id="termX" data-t="CERRAR ✕|CLOSE ✕|TANCA ✕"></button></div>
+    <p class="ts" data-t="ESCOGE TU OPCIÓN ▸ LA EXPERIENCIA SE ABRIRÁ EN LA PANTALLA HOLOGRÁFICA|CHOOSE YOUR OPTION ▸ THE EXPERIENCE WILL OPEN ON THE HOLOGRAPHIC SCREEN|TRIA LA TEVA OPCIÓ ▸ L’EXPERIÈNCIA S’OBRIRÀ A LA PANTALLA HOLOGRÀFICA"></p>
     <div class="tl" id="tlist"></div>
   </div>
 </div>
 
 <div class="holo" id="holo" aria-modal="true" role="dialog">
   <div class="hw" id="holoW">
-    <div class="hh"><span class="live"><i></i><span data-t="EN DIRECTO|LIVE"></span></span><b id="holoT"></b><a id="holoExt" href="#" target="_blank" rel="noopener" aria-label="↗">↗</a><button id="holoX" data-t="CERRAR ✕|CLOSE ✕"></button></div>
-    <div class="hb"><aside class="hc"><p data-t="CONSOLA|CONSOLE"></p><ul id="holoList"></ul></aside><div class="hv" id="holoV"></div></div>
-    <div class="hf" id="holoF"><span data-t="¿No se ve?|Not showing?"></span><a id="holoExt2" href="#" target="_blank" rel="noopener" data-t="Ábrelo en una pestaña nueva ↗|Open it in a new tab ↗"></a></div>
+    <div class="hh"><span class="live"><i></i><span data-t="EN DIRECTO|LIVE|EN DIRECTE"></span></span><b id="holoT"></b><a id="holoExt" href="#" target="_blank" rel="noopener" aria-label="↗">↗</a><button id="holoX" data-t="CERRAR ✕|CLOSE ✕|TANCA ✕"></button></div>
+    <div class="hb"><aside class="hc"><p data-t="CONSOLA|CONSOLE|CONSOLA"></p><ul id="holoList"></ul></aside><div class="hv" id="holoV"></div></div>
+    <div class="hf" id="holoF"><span data-t="¿No se ve?|Not showing?|No es veu?"></span><a id="holoExt2" href="#" target="_blank" rel="noopener" data-t="Ábrelo en una pestaña nueva ↗|Open it in a new tab ↗|Obre-ho en una pestanya nova ↗"></a></div>
   </div>
 </div>
 
-<a class="wa" id="wa" href="https://wa.me/JosepTarroja" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span data-t="Contacta x WhatsApp|Contact via WhatsApp"></span></a>
+<a class="wa" id="wa" href="https://wa.me/JosepTarroja" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span data-t="Contacta x WhatsApp|Contact via WhatsApp|Contacta per WhatsApp"></span></a>
 
 <button class="arrow prev" id="prev" aria-label="&lt;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button class="arrow next" id="next" aria-label="&gt;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -709,16 +710,16 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
 <nav class="nav">
   <div class="prog"><b id="prog"></b></div>
   <div class="chs" id="chs"></div>
-  <footer class="pie"><span class="cred" id="msCred">MEDIASERVI v1.0 · mediaservi.com</span> · <a href="https://github.com/mediaservi/MEDIASERVI/blob/main/LEGAL.md" target="_blank" rel="noopener" data-aviso="" data-t="AVISO LEGAL|LEGAL NOTICE">AVISO LEGAL</a> · <a href="#accesos" class="acc-dir" data-t="ACCESOS DIRECTOS|DIRECT LINKS">ACCESOS DIRECTOS</a></footer>
+  <footer class="pie"><span class="cred" id="msCred">MEDIASERVI v1.1 · mediaservi.com</span> · <a href="https://github.com/mediaservi/MEDIASERVI/blob/main/LEGAL.md" target="_blank" rel="noopener" data-aviso="" data-t="AVISO LEGAL|LEGAL NOTICE|AVÍS LEGAL">AVISO LEGAL</a> · <a href="#accesos" class="acc-dir" data-t="ACCESOS DIRECTOS|DIRECT LINKS|ACCESSOS DIRECTES">ACCESOS DIRECTOS</a></footer>
 </nav>
 
 <audio id="bgm" loop preload="none"></audio>
-<script src="assets/aviso.js?v=1"></script>
-<script src="assets/credito.js?v=1.0"></script>
+<script src="assets/aviso.js?v=1.1"></script>
+<script src="assets/credito.js?v=1.1"></script>
 <script>/* 06-12-2026 · v1.0 · el pie sale del panel AVHUB ADMIN como en todas las apps (solo cambian la app y la versión); el aviso legal es el propio de mediaservi.com (aviso.js) */
-(function () { var MS_VERSION = '1.0', c = document.getElementById('msCred'); if (!c || !window.AVCREDITO) return; var pinta = function () { c.innerHTML = AVCREDITO.html('MEDIASERVI', MS_VERSION, document.documentElement.lang, { sinAviso: true }); }; pinta(); AVCREDITO.alCambiar(pinta); })();
+(function () { var MS_VERSION = '1.1', c = document.getElementById('msCred'); if (!c || !window.AVCREDITO) return; var pinta = function () { c.innerHTML = AVCREDITO.html('MEDIASERVI', MS_VERSION, document.documentElement.lang, { sinAviso: true }); }; pinta(); AVCREDITO.alCambiar(pinta); })();
 </script>
-<script src="assets/accesos.js?v=1"></script>
+<script src="assets/accesos.js?v=1.1"></script>
 <canvas id="wipe" aria-hidden="true"></canvas>
 <div class="scan"></div>
 
@@ -740,9 +741,13 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
   const HEART = '<span class="heart" aria-hidden="true"><svg viewBox="0 0 24 22"><path d="M12 21.6 10.3 20C4.2 14.5 0 10.8 0 6.3 0 2.7 2.8 0 6.4 0c2 0 4 .9 5.6 2.4C13.6.9 15.6 0 17.6 0 21.2 0 24 2.7 24 6.3c0 4.5-4.2 8.2-10.3 13.7z"/></svg></span>';
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 
-  /* ---------- idioma: según la ubicación del visitante (zona horaria), con selector manual ---------- */
+  /* ---------- idioma (es/en/ca): ?lang= › el elegido antes (ms-lang) › navegador en catalán › ubicación del visitante (zona horaria), con selector manual ---------- */
+  const IDI = ['es', 'en', 'ca'];
   function detectLang() {
-    const saved = store.get('ms-lang'); if (saved === 'es' || saved === 'en') return saved;
+    let q = ''; try { q = (new URLSearchParams(location.search).get('lang') || '').slice(0, 2).toLowerCase(); } catch (e) {}
+    if (IDI.includes(q)) { store.set('ms-lang', q); return q; }   // v1.1 · el idioma llega de otra web de la familia
+    const saved = store.get('ms-lang'); if (IDI.includes(saved)) return saved;
+    if (/^ca\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '')) return 'ca';   // Cataluña, Baleares, Valencia (o Andorra) con el navegador en catalán
     let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
     const ES_TZ = /^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Hermosillo|Mazatlan|Bahia_Banderas|Tijuana|Bogota|Lima|Santiago|Punta_Arenas|Caracas|Guayaquil|La_Paz|Asuncion|Montevideo|Argentina\/.+|Buenos_Aires|Havana|Santo_Domingo|Panama|Costa_Rica|Managua|Tegucigalpa|El_Salvador|Guatemala|Puerto_Rico)|Pacific\/Galapagos|Pacific\/Easter|Africa\/Malabo)$/;
     if (ES_TZ.test(tz)) return 'es';
@@ -751,10 +756,15 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
     return langs.some(l => /^(es|ca|gl|eu)\b/i.test(l)) ? 'es' : 'en';
   }
   let LANG = detectLang();
-  const T = (es, en) => LANG === 'es' ? es : en;
+  const T = (es, en, ca) => LANG === 'es' ? es : LANG === 'ca' ? (ca ?? es) : en;
+  /* v1.1 · los enlaces a las apps de la familia llevan el idioma actual (?lang=) */
+  const ML = u => { try { const x = new URL(u, location.href); if (!/^(avhub|screens|systems|adposter|vjshow|msgame)\.mediaservi\.com$/.test(x.hostname)) return u; x.searchParams.set('lang', LANG); return x.href; } catch (e) { return u; } };
+  window.__msML = ML;
+  const conLang = () => document.querySelectorAll('a[href^="http"]').forEach(a => { const n = ML(a.href); if (n !== a.href) a.href = n; });
+  ['click', 'auxclick'].forEach(ev => document.addEventListener(ev, e => { const a = e.target && e.target.closest ? e.target.closest('a[href^="http"]') : null; if (a) { const n = ML(a.href); if (n !== a.href) a.href = n; } }, true));
   function applyLang() {
     document.documentElement.lang = LANG;
-    document.querySelectorAll('[data-t]').forEach(el => { const [es, en] = el.dataset.t.split('|'); el.innerHTML = (LANG === 'es' ? es : en).replace('{H}', HEART); });
+    document.querySelectorAll('[data-t]').forEach(el => { const t = el.dataset.t.split('|'); el.innerHTML = (t[IDI.indexOf(LANG)] || t[0]).replace('{H}', HEART); });
     document.getElementById('langCur').textContent = LANG.toUpperCase();
     document.querySelectorAll('#langMenu button').forEach(b => b.classList.toggle('sel', b.dataset.l === LANG));
     OPTS.forEach(o => { if (o.nn) o.n = T(...o.nn); if (o.nnl) o.nl = T(...o.nnl); if (o.nnc) o.nc = T(...o.nnc); });   // n: título de los botones · nl: título largo, el que se lee en pantalla · nc: el más corto, para la lista estrecha de la ventana
@@ -764,11 +774,12 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
     if (holoOpen) fillHolo(holoK);
     if (typeof setSubs === 'function' && cur >= 0 && slides[cur].id === 'favoritos') setSubs();
     if (typeof termOpen !== 'undefined' && termOpen) renderTerm();
+    conLang();
     if (cur >= 0) fit(slides[cur]);
   }
   const langBtn = document.getElementById('langBtn'), langMenu = document.getElementById('langMenu');
   langBtn.addEventListener('click', e => { e.stopPropagation(); langMenu.classList.toggle('open'); });
-  langMenu.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; LANG = b.dataset.l; store.set('ms-lang', LANG); try { VGH.u = VGH.img = 'assets/img/historia-videojuego-' + (LANG === 'es' ? 'es' : 'en') + '.webp?v=2'; } catch (e) {} langMenu.classList.remove('open'); applyLang(); });
+  langMenu.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; LANG = b.dataset.l; store.set('ms-lang', LANG); try { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.set('lang', LANG); history.replaceState(null, '', u.pathname + u.search + u.hash); } } catch (e) {} try { VGH.u = VGH.img = 'assets/img/historia-videojuego-' + (LANG === 'en' ? 'en' : 'es') + '.webp?v=2'; } catch (e) {} langMenu.classList.remove('open'); applyLang(); });
   addEventListener('click', () => langMenu.classList.remove('open'));
 
   /* ---------- música de fondo: suena bajita al abrir; 3 niveles (silencio, normal, alto) ---------- */
@@ -785,7 +796,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
   const MAIN_TRACK = 'assets/audio/keepkalm.mp3', KLUB_TRACK = 'assets/audio/jazzklub.mp3';
   function track(src) { const abs = new URL(src, location.href).href; if (bgm.src !== abs) { bgm.src = abs; bgm.load(); } applyVol(); tryPlay(); }
   const klubOv = document.createElement('div'); klubOv.className = 'klubov'; document.body.appendChild(klubOv);
-  function openKlub() { klubOv.innerHTML = '<iframe src="klub/?in=1" title="KLUB" allow="autoplay; fullscreen; screen-wake-lock"></iframe>'; klubOv.classList.add('open'); track(KLUB_TRACK); }
+  function openKlub() { klubOv.innerHTML = '<iframe src="klub/?in=1&lang=' + LANG + '" title="KLUB" allow="autoplay; fullscreen; screen-wake-lock"></iframe>'; klubOv.classList.add('open'); track(KLUB_TRACK); }
   function closeKlub() { hush = false; klubOv.classList.remove('open'); setTimeout(() => klubOv.innerHTML = '', 400); track(MAIN_TRACK); }
   addEventListener('message', e => { if (e.origin !== location.origin || !e.data) return;
     if (e.data.klub === 'close') closeKlub();
@@ -817,22 +828,22 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
   // Opciones del museo digital, en el orden en que salen en el terminal: primero lo que es de museo.
   // img = imagen grande (muro, pantalla holográfica) · th = miniatura del botón · fx = pantalla dibujada cuando no hay imagen
   // frame = se abre dentro de la pantalla holográfica · solo = solo se mira ahí: sin enlace para abrirla fuera
-  const VGH = { nn: ['HISTORIA DEL VIDEOJUEGO (LÍNEA DE TIEMPO)', 'VIDEO GAME HISTORY (TIMELINE)'], n: 'HISTORIA DEL VIDEOJUEGO (LÍNEA DE TIEMPO)', nnc: ['HISTORIA DEL VIDEOJUEGO', 'VIDEO GAME HISTORY'], nc: 'HISTORIA DEL VIDEOJUEGO', d: ['De los primeros videojuegos a hoy, a pantalla completa', 'From the first video games to today, full screen'], u: 'assets/img/historia-videojuego-' + (LANG === 'es' ? 'es' : 'en') + '.webp?v=2', img: 'assets/img/historia-videojuego-' + (LANG === 'es' ? 'es' : 'en') + '.webp?v=2', th: 'assets/img/mini/historia.webp', c: '#ffb000', view: 'image', frame: false, wide: true };   // lámina propia (dibujo original, en español e inglés)
+  const VGH = { nn: ['HISTORIA DEL VIDEOJUEGO (LÍNEA DE TIEMPO)', 'VIDEO GAME HISTORY (TIMELINE)', 'HISTÒRIA DEL VIDEOJOC (LÍNIA DE TEMPS)'], n: 'HISTORIA DEL VIDEOJUEGO (LÍNEA DE TIEMPO)', nnc: ['HISTORIA DEL VIDEOJUEGO', 'VIDEO GAME HISTORY', 'HISTÒRIA DEL VIDEOJOC'], nc: 'HISTORIA DEL VIDEOJUEGO', d: ['De los primeros videojuegos a hoy, a pantalla completa', 'From the first video games to today, full screen', 'Dels primers videojocs fins avui, a pantalla completa'], u: 'assets/img/historia-videojuego-' + (LANG === 'en' ? 'en' : 'es') + '.webp?v=2', img: 'assets/img/historia-videojuego-' + (LANG === 'en' ? 'en' : 'es') + '.webp?v=2', th: 'assets/img/mini/historia.webp', c: '#ffb000', view: 'image', frame: false, wide: true };   // lámina propia (dibujo original, en español e inglés)
   const PROJS = [
     VGH,
-    { n: 'MDV APP', nnl: ['APP DEL MUSEO DEL VIDEOJUEGO', 'MUSEO DEL VIDEOJUEGO APP'], nl: 'APP DEL MUSEO DEL VIDEOJUEGO', d: ['MDV Hardware · la app para catalogar tu colección', 'MDV Hardware · the app to catalogue your collection'], u: 'https://play.google.com/store/apps/details?id=com.museodelvideojuego.hardware', img: 'assets/img/vgapp.webp', th: 'assets/img/mini/mdv.webp', c: '#00b4ff', frame: false },
-    { n: 'POSTERS CINE', d: ['Cartelería de cine · solo visualización', 'Cinema posters · view only'], u: 'https://msp-theater.netlify.app/', fx: 'cine', c: '#e9c967', frame: true, solo: true },
-    { n: 'POSTERS KLUB', d: ['Cartelería del KLUB · solo visualización', 'KLUB posters · view only'], u: 'https://msp-klub.netlify.app/', fx: 'klub', c: '#ff5a8a', frame: true, solo: true },
-    { n: 'MSGAME', d: ['Juegos de fiesta con el móvil como mando', 'Party games with your phone as the controller'], u: 'https://msgame.mediaservi.com/', img: 'assets/img/msgame.webp', th: 'assets/img/mini/msgame.webp', c: '#e100ff', frame: true },
-    { n: 'VJSHOW', d: ['Visuales reactivos al audio para sesiones de VJ y salas inmersivas', 'Audio-reactive visuals for VJ sets and immersive rooms'], u: 'https://vjshow.mediaservi.com/', img: 'assets/img/vjshow.webp', c: '#00ff04', frame: true },
-    { n: 'SCREENS', d: ['Calculadora de pantallas LED y de proyección', 'LED screen and projection calculator'], u: 'https://screens.mediaservi.com/', img: 'assets/img/screens.webp', th: 'assets/img/mini/screens.webp', c: '#d4ff00', frame: true },
-    { n: 'SYSTEMS', d: ['Calculadoras de audio y escenario', 'Audio and stage calculators'], u: 'https://systems.mediaservi.com/', img: 'assets/img/systems.webp', th: 'assets/img/mini/systems.webp', c: '#00b4ff', frame: true },
-    { n: 'ADPOSTER', d: ['Cartelería digital para cualquier pantalla', 'Digital signage for any screen'], u: 'https://adposter.mediaservi.com/', img: 'assets/img/adposter.webp', th: 'assets/img/mini/adposter.webp', c: '#ffb000', frame: true },
-    { n: 'AVHUB', d: ['Todas las herramientas audiovisuales, en una sola app', 'All the audiovisual tools, in a single app'], u: 'https://avhub.mediaservi.com/', img: 'assets/img/avhub.webp', th: 'assets/img/mini/avhub.webp', c: '#9900ff', frame: true },
-    { n: 'GAME HISTORY', d: ['Biblioteca digital · library.gamehistory.org', 'Digital library · library.gamehistory.org'], u: 'https://library.gamehistory.org/', img: 'assets/img/gamehistory.webp', th: 'assets/img/mini/gamehistory.webp', fx: 'crt', c: '#ffb000', frame: false }
+    { n: 'MDV APP', nnl: ['APP DEL MUSEO DEL VIDEOJUEGO', 'MUSEO DEL VIDEOJUEGO APP', 'APP DEL MUSEO DEL VIDEOJUEGO'], nl: 'APP DEL MUSEO DEL VIDEOJUEGO', d: ['MDV Hardware · la app para catalogar tu colección', 'MDV Hardware · the app to catalogue your collection', 'MDV Hardware · l’app per catalogar la teva col·lecció'], u: 'https://play.google.com/store/apps/details?id=com.museodelvideojuego.hardware', img: 'assets/img/vgapp.webp', th: 'assets/img/mini/mdv.webp', c: '#00b4ff', frame: false },
+    { n: 'POSTERS CINE', d: ['Cartelería de cine · solo visualización', 'Cinema posters · view only', 'Cartelleria de cinema · només visualització'], u: 'https://msp-theater.netlify.app/', fx: 'cine', c: '#e9c967', frame: true, solo: true },
+    { n: 'POSTERS KLUB', d: ['Cartelería del KLUB · solo visualización', 'KLUB posters · view only', 'Cartelleria del KLUB · només visualització'], u: 'https://msp-klub.netlify.app/', fx: 'klub', c: '#ff5a8a', frame: true, solo: true },
+    { n: 'MSGAME', d: ['Juegos de fiesta con el móvil como mando', 'Party games with your phone as the controller', 'Jocs de festa amb el mòbil com a comandament'], u: 'https://msgame.mediaservi.com/', img: 'assets/img/msgame.webp', th: 'assets/img/mini/msgame.webp', c: '#e100ff', frame: true },
+    { n: 'VJSHOW', d: ['Visuales reactivos al audio para sesiones de VJ y salas inmersivas', 'Audio-reactive visuals for VJ sets and immersive rooms', 'Visuals reactius a l’àudio per a sessions de VJ i sales immersives'], u: 'https://vjshow.mediaservi.com/', img: 'assets/img/vjshow.webp', c: '#00ff04', frame: true },
+    { n: 'SCREENS', d: ['Calculadora de pantallas LED y de proyección', 'LED screen and projection calculator', 'Calculadora de pantalles LED i de projecció'], u: 'https://screens.mediaservi.com/', img: 'assets/img/screens.webp', th: 'assets/img/mini/screens.webp', c: '#d4ff00', frame: true },
+    { n: 'SYSTEMS', d: ['Calculadoras de audio y escenario', 'Audio and stage calculators', 'Calculadores d’àudio i escenari'], u: 'https://systems.mediaservi.com/', img: 'assets/img/systems.webp', th: 'assets/img/mini/systems.webp', c: '#00b4ff', frame: true },
+    { n: 'ADPOSTER', d: ['Cartelería digital para cualquier pantalla', 'Digital signage for any screen', 'Cartelleria digital per a qualsevol pantalla'], u: 'https://adposter.mediaservi.com/', img: 'assets/img/adposter.webp', th: 'assets/img/mini/adposter.webp', c: '#ffb000', frame: true },
+    { n: 'AVHUB', d: ['Todas las herramientas audiovisuales, en una sola app', 'All the audiovisual tools, in a single app', 'Totes les eines audiovisuals, en una sola app'], u: 'https://avhub.mediaservi.com/', img: 'assets/img/avhub.webp', th: 'assets/img/mini/avhub.webp', c: '#9900ff', frame: true },
+    { n: 'GAME HISTORY', d: ['Biblioteca digital · library.gamehistory.org', 'Digital library · library.gamehistory.org', 'Biblioteca digital · library.gamehistory.org'], u: 'https://library.gamehistory.org/', img: 'assets/img/gamehistory.webp', th: 'assets/img/mini/gamehistory.webp', fx: 'crt', c: '#ffb000', frame: false }
   ];
   window.__PROJS = PROJS;
-  const OPTS = PROJS.concat([{ n: 'WHATSAPP', d: ['Contacta x WhatsApp', 'Contact via WhatsApp'], u: 'https://wa.me/JosepTarroja', c: '#25d366', wa: true }]);
+  const OPTS = PROJS.concat([{ n: 'WHATSAPP', d: ['Contacta x WhatsApp', 'Contact via WhatsApp', 'Contacta per WhatsApp'], u: 'https://wa.me/JosepTarroja', c: '#25d366', wa: true }]);
   window.__OPTS = OPTS;
   const probe = src => new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = src; });
   const assetsReady = HYD.then(() => Promise.race([Promise.all([
@@ -846,8 +857,8 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
   document.getElementById('social').addEventListener('click', e => { if (e.target.closest('#klubTile')) { e.preventDefault(); openKlub(); } });
   function renderDynamic() {
     document.getElementById('projs').innerHTML = PROJS.map((p, k) =>
-      `<a class="proj" href="${p.solo ? '#museo' : p.u}" data-k="${k}" data-in style="--i:${k + 2};--c:${p.c};--cg:${hexA(p.c, .3)}"><span class="scr">${p.img ? `<img ${hydrate.done ? 'src' : 'data-src'}="${p.img}" alt="">` : `<canvas data-fx="${p.fx}" width="320" height="180"></canvas>`}</span>
-        <span class="bd"><span class="lcd">${p.n}</span><small>${T(...p.d)}</small><span class="go">${T('ENTRAR ↗', 'ENTER ↗')}</span></span></a>`).join('');
+      `<a class="proj" href="${p.solo ? '#museo' : ML(p.u)}" data-k="${k}" data-in style="--i:${k + 2};--c:${p.c};--cg:${hexA(p.c, .3)}"><span class="scr">${p.img ? `<img ${hydrate.done ? 'src' : 'data-src'}="${p.img}" alt="">` : `<canvas data-fx="${p.fx}" width="320" height="180"></canvas>`}</span>
+        <span class="bd"><span class="lcd">${p.n}</span><small>${T(...p.d)}</small><span class="go">${T('ENTRAR ↗', 'ENTER ↗', 'ENTRA ↗')}</span></span></a>`).join('');
     fxc = [...document.querySelectorAll('canvas[data-fx]')];
     if (cur >= 0 && slides[cur].id === 'museo') slides[cur].querySelectorAll('[data-in]').forEach(e => e.style.opacity = 1);
   }
@@ -1062,7 +1073,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
     hl.style.left = (ox + rw * x0 / 100) + 'px'; hl.style.top = (oy + rh * y0 / 100) + 'px'; hl.style.width = (rw * (x1 - x0) / 100) + 'px'; hl.style.height = (rh * (y1 - y0) / 100) + 'px'; }); }
   addEventListener('resize', placeHL);
   function viewShow(k) { placeHL(); vk = k; vph.forEach((p, j) => { p.classList.toggle('on', j === k); if (j === k) { p.style.animation = 'none'; void p.offsetWidth; p.style.animation = ''; } });
-    vdots.forEach((d, j) => d.classList.toggle('on', j === k)); document.querySelectorAll('.steps li[data-v]').forEach(li => li.classList.toggle('on', +li.dataset.v === k)); vtag.textContent = k ? T('2 · TIMBRE', '2 · BELL') : T('1 · PUERTA', '1 · GATE'); }
+    vdots.forEach((d, j) => d.classList.toggle('on', j === k)); document.querySelectorAll('.steps li[data-v]').forEach(li => li.classList.toggle('on', +li.dataset.v === k)); vtag.textContent = k ? T('2 · TIMBRE', '2 · BELL', '2 · TIMBRE') : T('1 · PUERTA', '1 · GATE', '1 · PORTA'); }
   function viewLoop() { clearTimeout(vtimer); vtimer = setTimeout(() => { if (!vpause) viewShow((vk + 1) % 2); viewLoop(); }, 4200); }
   view.addEventListener('mouseenter', () => vpause = true); view.addEventListener('mouseleave', () => vpause = false);
   view.addEventListener('click', () => { viewShow((vk + 1) % 2); viewLoop(); });
@@ -1079,7 +1090,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
   function setSubs() {
     const px = document.getElementById('pickx');
     px.textContent = pick >= 0 && mode !== 'map' ? `▶ ${FAVS[pick][0].toUpperCase()} ↗` : ''; px.classList.toggle('on', pick >= 0 && mode !== 'map');
-    const head = T('Parques temáticos <br>&amp; experiencias', 'Theme parks <br>&amp; experiences');
+    const head = T('Parques temáticos <br>&amp; experiencias', 'Theme parks <br>&amp; experiences', 'Parcs temàtics <br>&amp; experiències');
     const html = `<p class="chead">${head}</p>` + FAVS.map(([n], k) => `<button data-k="${k}">${n}</button>`).join('');
     if (ctrack.dataset.l !== LANG) { ctrack.innerHTML = html + html; ctrack.dataset.l = LANG; }
   }
@@ -1198,7 +1209,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
   function fillHolo(k) {
     holoK = k; const p = OPTS[k];
     const ht = document.getElementById('holoT'); { const nl = p.nl || p.n; ht.textContent = innerWidth <= 760 ? nl : nl + ' · ' + T(...p.d); if (ht.scrollWidth > ht.clientWidth + 1) ht.textContent = nl; if (ht.scrollWidth > ht.clientWidth + 1) ht.textContent = p.n; }   // si el título completo no cabe, solo el nombre: nunca cortado
-    document.getElementById('holoExt').href = document.getElementById('holoExt2').href = p.solo ? '#museo' : p.u;
+    document.getElementById('holoExt').href = document.getElementById('holoExt2').href = p.solo ? '#museo' : ML(p.u);
     document.getElementById('holoExt').style.display = document.getElementById('holoF').style.display = p.solo ? 'none' : '';
     holoList.innerHTML = OPTS.map((q, j) => q.wa ? '' : `<li><button data-k="${j}" class="${j === k ? 'sel' : ''}" style="--c:${q.c}"><i></i>${q.nc || q.n}</button></li>`).join('');
     const sel = holoList.querySelector('.sel'); if (sel) { const li = sel.parentElement, ul = holoList; ul.scrollLeft = Math.max(0, li.offsetLeft - ul.offsetLeft - (ul.clientWidth - li.offsetWidth) / 2); ul.scrollTop = Math.max(0, li.offsetTop - ul.offsetTop - (ul.clientHeight - li.offsetHeight) / 2); }   // la opción abierta, siempre a la vista en la consola
@@ -1208,9 +1219,9 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
     if (p.view === 'image') {
       holoV.innerHTML = `<a class="imgv" href="${p.img}" target="_blank" rel="noopener"><img src="${p.img}" alt="${p.nl || p.n}"></a>`;
     } else if (p.frame) {
-      holoV.innerHTML = `<div class="ld"><i></i>${T('ESTABLECIENDO CONEXIÓN…', 'ESTABLISHING LINK…')}</div><iframe src="${p.u}" title="${p.nl || p.n}" allow="autoplay; fullscreen; microphone; camera; screen-wake-lock" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+      holoV.innerHTML = `<div class="ld"><i></i>${T('ESTABLECIENDO CONEXIÓN…', 'ESTABLISHING LINK…', 'ESTABLINT CONNEXIÓ…')}</div><iframe src="${ML(p.u)}" title="${p.nl || p.n}" allow="autoplay; fullscreen; microphone; camera; screen-wake-lock" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
     } else {
-      holoV.innerHTML = `<div class="ext"><canvas width="640" height="360"></canvas><p>${/play\.google/.test(p.u) ? T('Esta app se abre en Google Play', 'This app opens on Google Play') : T('Esta web no permite mostrarse dentro de otra página', 'This website cannot be shown inside another page')}</p><a href="${p.u}" target="_blank" rel="noopener">${/play\.google/.test(p.u) ? T('ABRIR EN GOOGLE PLAY ↗', 'OPEN IN GOOGLE PLAY ↗') : T('ABRIR EN UNA PESTAÑA NUEVA ↗', 'OPEN IN A NEW TAB ↗')}</a></div>`;
+      holoV.innerHTML = `<div class="ext"><canvas width="640" height="360"></canvas><p>${/play\.google/.test(p.u) ? T('Esta app se abre en Google Play', 'This app opens on Google Play', 'Aquesta app s’obre a Google Play') : T('Esta web no permite mostrarse dentro de otra página', 'This website cannot be shown inside another page', 'Aquest web no es pot mostrar dins d’una altra pàgina')}</p><a href="${ML(p.u)}" target="_blank" rel="noopener">${/play\.google/.test(p.u) ? T('ABRIR EN GOOGLE PLAY ↗', 'OPEN IN GOOGLE PLAY ↗', 'OBRE A GOOGLE PLAY ↗') : T('ABRIR EN UNA PESTAÑA NUEVA ↗', 'OPEN IN A NEW TAB ↗', 'OBRE EN UNA PESTANYA NOVA ↗')}</a></div>`;
       const cv = holoV.querySelector('canvas'); if (p.img) { const im = new Image(); im.onload = () => cv.getContext('2d').drawImage(im, 0, 0, 640, 360); im.src = p.img; } else (function an(t) { if (!cv.isConnected) return; drawFxOn(cv, p.fx, t / 1000); requestAnimationFrame(an); })(0);
     }
   }
@@ -1341,7 +1352,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
   })();
 
   /* ---------- cuenta atrás AVHUB (07.05.2027) ---------- */
-  const avB = [...document.querySelectorAll('#avcd b')], avT = new Date('2027-05-07T00:00:00').getTime();
+  const avB = [...document.querySelectorAll('#avcd b')], avT = new Date('2027-05-07T00:00:00+02:00').getTime();   // v1.1 · hora de Madrid (CEST), la misma en cualquier huso
   (function avTick() { let d = Math.max(0, avT - Date.now()) / 1000; const v = [Math.floor(d / 86400), Math.floor(d % 86400 / 3600), Math.floor(d % 3600 / 60), Math.floor(d % 60)];
     avB.forEach((b, i) => b.textContent = String(v[i]).padStart(i ? 2 : 3, '0')); setTimeout(avTick, 1000); })();
 
@@ -1360,7 +1371,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events
    =================================================================== */
 window.__buildMuseum = function (THREE, host, api, PP) {
   const OPTS = window.__OPTS, drawFx = window.__drawFxOn;
-  let LANG = 'es'; const T = (es, en) => LANG === 'es' ? es : en;
+  let LANG = 'es'; const T = (es, en, ca) => LANG === 'es' ? es : LANG === 'ca' ? (ca ?? es) : en;
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(innerWidth <= 760 ? 1.5 : 2, devicePixelRatio || 1));
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
@@ -1420,7 +1431,7 @@ window.__buildMuseum = function (THREE, host, api, PP) {
     // fondo: ondas suaves
     for (let y = 0; y < LH; y += 4) { const v = .5 + .5 * Math.sin(y * .09 + t * .7); lg.fillStyle = `rgba(70,20,160,${.06 + .06 * v})`; lg.fillRect(0, y, LW, 2); }
     // título en scroll por toda la curva
-    const title = T('MUSEO DIGITAL', 'DIGITAL MUSEUM') + '  ✦  ';
+    const title = T('MUSEO DIGITAL', 'DIGITAL MUSEUM', 'MUSEU DIGITAL') + '  ✦  ';
     lg.font = '900 15px Doto, monospace'; lg.textBaseline = 'middle'; lg.textAlign = 'left';
     const tw = lg.measureText(title).width; scrollX = (t * 22) % tw;
     for (let x = -scrollX; x < LW; x += tw) { lg.fillStyle = '#9dff00'; lg.fillText(title, x, 12); }

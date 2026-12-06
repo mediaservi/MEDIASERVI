@@ -1,11 +1,12 @@
-/* mediaservi.com · ACCESOS DIRECTOS (norma del 27-11-2026): la web, la portada AVHUB y una línea por app, con la dirección entera y COPIAR; idioma de la web (catalán si el navegador lo está) · #accesos lo abre al cargar · Licencia GPL-3.0 */
+/* mediaservi.com · ACCESOS DIRECTOS (norma del 27-11-2026): la web, la portada AVHUB y una línea por app, con la dirección entera y COPIAR; idioma de la web (es/en/ca) y, desde la v1.1, los enlaces a las apps con ?lang= · #accesos lo abre al cargar · Licencia GPL-3.0 */
 (function () {
   'use strict';
   var T = { es: ['Accesos directos', 'Estás aquí', 'Copiar', 'Copiado', 'Cerrar', 'La web de mediaservi', 'Portada: todas las herramientas', 'Pantallas LED y proyección', 'Audio, escenario y sistemas', 'Cartelería digital', 'Visuales reactivos a la música', 'Juegos con el móvil como mando'],
             en: ['Direct links', 'You are here', 'Copy', 'Copied', 'Close', 'The mediaservi website', 'Home: all the tools', 'LED screens and projection', 'Audio, stage and systems', 'Digital signage', 'Music-reactive visuals', 'Games with your phone as controller'],
             ca: ['Accessos directes', 'Ets aquí', 'Copiar', 'Copiat', 'Tancar', 'El web de mediaservi', 'Portada: totes les eines', 'Pantalles LED i projecció', 'Àudio, escenari i sistemes', 'Cartelleria digital', 'Visuals reactius a la música', 'Jocs amb el mòbil com a comandament'] };
   var A = [['MEDIASERVI', 'https://mediaservi.com/', 5, '#60ff00'], ['AVHUB', 'https://avhub.mediaservi.com/', 6, '#a46bff'], ['SCREENS', 'https://screens.mediaservi.com/', 7, '#d4ff00'], ['SYSTEMS', 'https://systems.mediaservi.com/', 8, '#00b4ff'], ['ADPOSTER', 'https://adposter.mediaservi.com/', 9, '#ffb000'], ['VJSHOW', 'https://vjshow.mediaservi.com/', 10, '#00ff04'], ['MSGAME', 'https://msgame.mediaservi.com/', 11, '#e100ff']];
-  var lang = function () { var d = String(document.documentElement.lang || 'es').slice(0, 2).toLowerCase(); if (d === 'en') return 'en'; return /^ca\b/i.test(navigator.language || '') ? 'ca' : 'es'; };
+  var lang = function () { var d = String(document.documentElement.lang || 'es').slice(0, 2).toLowerCase(); return T[d] ? d : 'es'; };
+  var conLang = function (u) { try { var x = new URL(u); x.searchParams.set('lang', lang()); return x.href; } catch (e) { return u; } };
   var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   function copia(v, b, t) {
     var ok = function () { b.textContent = t[3]; b.classList.add('ok'); setTimeout(function () { b.textContent = t[2]; b.classList.remove('ok'); }, 1600); };
@@ -30,7 +31,7 @@
       document.head.appendChild(st); }
     var t = T[lang()], antes = document.activeElement, ov = document.createElement('div'); ov.className = 'ad-ov';
     ov.innerHTML = '<div class="ad-win" role="dialog" aria-modal="true" aria-label="' + esc(t[0]) + '"><h3>' + esc(t[0]) + '</h3>' + A.map(function (a, i) {
-      return '<div class="ad-f' + (i ? '' : ' yo') + '" style="--c:' + a[3] + '"><span class="ad-n"><a href="' + a[1] + '"' + (i ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + a[0] + '</a><small>' + esc(t[a[2]]) + '</small>' + (i ? '' : '<em>' + esc(t[1]) + '</em>') + '</span><span class="ad-u">' + a[1] + '</span><button type="button" class="ad-c" data-u="' + a[1] + '">' + esc(t[2]) + '</button></div>';
+      return '<div class="ad-f' + (i ? '' : ' yo') + '" style="--c:' + a[3] + '"><span class="ad-n"><a href="' + (i ? conLang(a[1]) : a[1]) + '"' + (i ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + a[0] + '</a><small>' + esc(t[a[2]]) + '</small>' + (i ? '' : '<em>' + esc(t[1]) + '</em>') + '</span><span class="ad-u">' + a[1] + '</span><button type="button" class="ad-c" data-u="' + a[1] + '">' + esc(t[2]) + '</button></div>';
     }).join('') + '<button type="button" class="ad-x">' + esc(t[4]) + '</button></div>';
     var cerrar = function () { document.removeEventListener('keydown', tecla, true); ov.remove(); try { if (location.hash === '#accesos') history.replaceState(null, '', location.pathname + location.search); } catch (e) {} try { if (antes && antes.focus) antes.focus(); } catch (e) {} }, tecla = function (e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cerrar(); } };
     ov.addEventListener('click', function (e) { var c = e.target.closest('.ad-c'); if (c) { copia(c.getAttribute('data-u'), c, t); return; } if (e.target.closest('.ad-x')) cerrar(); });

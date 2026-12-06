@@ -166,7 +166,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <a class="pill" href="../#conecta" id="back">← VOLVER</a>
   </div>
 </header>
-<footer class="pie"><span class="cred" id="msCred">MEDIASERVI v1.0 · mediaservi.com</span> · <a href="https://github.com/mediaservi/MEDIASERVI/blob/main/LEGAL.md" target="_blank" rel="noopener" data-aviso="" id="avisoL">AVISO LEGAL</a></footer>
+<footer class="pie"><span class="cred" id="msCred">MEDIASERVI v1.1 · mediaservi.com</span> · <a href="https://github.com/mediaservi/MEDIASERVI/blob/main/LEGAL.md" target="_blank" rel="noopener" data-aviso="" id="avisoL">AVISO LEGAL</a></footer>
 <div class="modal" id="modal">
   <form class="box" id="box" autocomplete="off">
     <h2><svg viewBox="0 0 24 24"><path d="M12 1a5 5 0 0 0-5 5v4H5v13h14V10h-2V6a5 5 0 0 0-5-5zm-3 9V6a3 3 0 1 1 6 0v4z"/></svg>KLUB</h2>
@@ -268,10 +268,10 @@ void main(){
   gl_FragColor=V+c*(1.-V.a); }
 </script>
 <audio id="bgm" src="../assets/audio/jazzklub.mp3" loop preload="auto" autoplay></audio>
-<script src="../assets/aviso.js?v=1"></script>
-<script src="../assets/credito.js?v=1.0"></script>
+<script src="../assets/aviso.js?v=1.1"></script>
+<script src="../assets/credito.js?v=1.1"></script>
 <script>/* 06-12-2026 · v1.0 · el pie sale del panel AVHUB ADMIN como en todas las apps (solo cambian la app y la versión); el aviso legal es el propio de mediaservi.com (aviso.js) */
-(function () { var MS_VERSION = '1.0', c = document.getElementById('msCred'); if (!c || !window.AVCREDITO) return; var pinta = function () { c.innerHTML = AVCREDITO.html('MEDIASERVI', MS_VERSION, document.documentElement.lang, { sinAviso: true }); }; pinta(); AVCREDITO.alCambiar(pinta); })();
+(function () { var MS_VERSION = '1.1', c = document.getElementById('msCred'); if (!c || !window.AVCREDITO) return; var pinta = function () { c.innerHTML = AVCREDITO.html('MEDIASERVI', MS_VERSION, document.documentElement.lang, { sinAviso: true }); }; pinta(); AVCREDITO.alCambiar(pinta); })();
 </script>
 <script>
 (() => {
@@ -293,10 +293,13 @@ void main(){
   sndBtn.addEventListener('click', () => { lvl = (lvl + 2) % 3; try { localStorage.setItem('ms-vol', lvl); } catch (e) {} applyVol(); tryPlay(); if (EMB) parent.postMessage({ klub: 'vol', lvl }, location.origin); });
 })();
 (() => {
-  let l = null; try { l = localStorage.getItem('ms-lang'); } catch (e) {}
+  /* v1.1 · idioma (es/en/ca): ?lang= › el elegido en la web (ms-lang) › navegador en catalán › zona horaria */
+  let l = null; try { l = (new URLSearchParams(location.search).get('lang') || '').slice(0, 2).toLowerCase(); if (!['es', 'en', 'ca'].includes(l)) l = localStorage.getItem('ms-lang'); } catch (e) {}
+  if (!['es', 'en', 'ca'].includes(l)) l = /^ca\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'ca' : null;
   if (!l) { let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
     l = /^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta|America\/(Mexico_City|Cancun|Merida|Monterrey|Bogota|Lima|Santiago|Caracas|Guayaquil|La_Paz|Asuncion|Montevideo|Argentina\/.+|Buenos_Aires|Havana|Santo_Domingo|Panama|Costa_Rica|Managua|Tegucigalpa|El_Salvador|Guatemala|Puerto_Rico))$/.test(tz) ? 'es' : 'en'; }
-  const en = l === 'en';
+  const en = l === 'en', ca = l === 'ca';
+  if (ca) { document.documentElement.lang = 'ca'; document.getElementById('avisoL').textContent = 'AVÍS LEGAL'; document.getElementById('back').textContent = '← TORNA'; document.getElementById('okb').textContent = 'ENTRA'; document.getElementById('soon').textContent = 'ÀLBUMS DE FOTOS · PROPERAMENT'; document.getElementById('cineX').textContent = '✕ TANCA'; document.getElementById('cineSnd').textContent = '🔊 SO'; document.getElementById('tkT').innerHTML = '<em>HAS ACONSEGUIT UN</em>PASSI VIP'; document.getElementById('tkS').textContent = 'DEIXA ANAR PER ENTRAR'; }
   if (en) { document.documentElement.lang = 'en'; document.getElementById('avisoL').textContent = 'LEGAL NOTICE'; document.getElementById('back').textContent = '← BACK'; document.getElementById('okb').textContent = 'ENTER'; document.getElementById('soon').textContent = 'PHOTO ALBUMS · COMING SOON'; document.getElementById('cineX').textContent = '✕ CLOSE'; document.getElementById('cineSnd').textContent = '🔊 SOUND'; document.getElementById('tkT').innerHTML = '<em>YOU GOT A</em>VIP PASS'; document.getElementById('tkS').textContent = 'RELEASE TO ENTER'; }
   const modal = document.getElementById('modal'), box = document.getElementById('box'), pw = document.getElementById('pw'), err = document.getElementById('err'), priv = document.getElementById('priv');
   const H = '2d8f894b33e630ddd07416938bcb8d9875677daf3bd7f04af6c700f7b62b1a3c';
@@ -306,7 +309,7 @@ void main(){
   modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
   box.addEventListener('submit', async e => { e.preventDefault();
     if (await sha(pw.value.trim().toLowerCase()) === H) { modal.classList.remove('open'); priv.classList.add('open'); }
-    else { err.textContent = en ? 'WRONG KEY' : 'CLAVE INCORRECTA'; box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); pw.select(); } });
+    else { err.textContent = en ? 'WRONG KEY' : ca ? 'CLAU INCORRECTA' : 'CLAVE INCORRECTA'; box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake'); pw.select(); } });
   document.getElementById('out').addEventListener('click', () => priv.classList.remove('open'));
   addEventListener('keydown', e => { if (e.key === 'Escape') { modal.classList.remove('open'); } });
 })();
@@ -475,9 +478,9 @@ void main(){
     fila(sh * .58, H - sh * 1.04, 0, '#7c1826', '#150406', 0); fila(sh * .86, H - sh * .64, .5, '#8e1c2b', '#0a0203', 1); mandos(prim, W, H); }
   /* ---------- mandos en los respaldos: al principio, atrás 10 s, reproducir o pausar, adelante 10 s y parar y salir ---------- */
   const bctl = document.getElementById('bctl'), ICO = { play: 'M7 4.5v15l13-7.5z', pausa: 'M6 5h4.2v14H6zM13.8 5H18v14h-4.2z' };
-  { const en = document.documentElement.lang === 'en';
-    bctl.innerHTML = [['ini', 'M5.5 5h2.6v14H5.5zM20 5v14L9.5 12z', 'Al principio', 'Back to the start'], ['atr', 'M12 5v14L2 12zM22 5v14l-10-7z', 'Atrás 10 segundos', 'Back 10 seconds'], ['pp', ICO.pausa, 'Reproducir o pausar', 'Play or pause'], ['ade', 'M2 5l10 7-10 7zM12 5l10 7-10 7z', 'Adelante 10 segundos', 'Forward 10 seconds'], ['fin', 'M5.5 5.5h13v13h-13z', 'Parar y salir', 'Stop and exit']]
-      .map(([k, d, es, i]) => `<button type="button" data-k="${k}" aria-label="${en ? i : es}" title="${en ? i : es}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></i></button>`).join(''); }
+  { const en = document.documentElement.lang === 'en', ca = document.documentElement.lang === 'ca';
+    bctl.innerHTML = [['ini', 'M5.5 5h2.6v14H5.5zM20 5v14L9.5 12z', 'Al principio', 'Back to the start', 'Al principi'], ['atr', 'M12 5v14L2 12zM22 5v14l-10-7z', 'Atrás 10 segundos', 'Back 10 seconds', 'Enrere 10 segons'], ['pp', ICO.pausa, 'Reproducir o pausar', 'Play or pause', 'Reprodueix o pausa'], ['ade', 'M2 5l10 7-10 7zM12 5l10 7-10 7z', 'Adelante 10 segundos', 'Forward 10 seconds', 'Endavant 10 segons'], ['fin', 'M5.5 5.5h13v13h-13z', 'Parar y salir', 'Stop and exit', 'Atura i surt']]
+      .map(([k, d, es, i, c]) => `<button type="button" data-k="${k}" aria-label="${en ? i : ca ? c : es}" title="${en ? i : ca ? c : es}"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></i></button>`).join(''); }
   /* cada mando, centrado en el respaldo de una butaca del centro; si en la pantalla caben menos de cinco butacas enteras, las de los lados llevan dos */
   function mandos(prim, W, H) { const bs = [...bctl.children], ent = prim.filter(q => q[0] >= -1 && q[0] + q[2] <= W + 1).sort((a, b) => Math.abs(a[0] + a[2] / 2 - W / 2) - Math.abs(b[0] + b[2] / 2 - W / 2)), K = Math.min(bs.length, ent.length);
     bctl.hidden = !K; if (!K) return; const el = ent.slice(0, K).sort((a, b) => a[0] - b[0]), n = Array(K).fill(Math.floor(bs.length / K)); for (let r = bs.length % K, i = 0; r > 0; i++, r--) n[i % 2 ? K - 1 - (i >> 1) : i >> 1]++;
@@ -516,8 +519,8 @@ void main(){
   /* enlace directo al cine: mediaservi.com/klub/#vip (o ?vip) enseña ya el pase VIP; al tocarlo, suena el premio, cae el telón y empieza el vídeo
      (el toque hace falta: sin él, el navegador no deja que el vídeo suene) */
   if (/^#vip$/i.test(location.hash) || /[?&]vip\b/i.test(location.search)) {
-    const box = document.getElementById('ticket'), en = document.documentElement.lang === 'en';
-    document.getElementById('tkS').textContent = en ? 'TAP TO ENTER' : 'TOCA PARA ENTRAR';
+    const box = document.getElementById('ticket'), en = document.documentElement.lang === 'en', ca = document.documentElement.lang === 'ca';
+    document.getElementById('tkS').textContent = en ? 'TAP TO ENTER' : ca ? 'TOCA PER ENTRAR' : 'TOCA PARA ENTRAR';
     const entra = () => { if (!box.classList.contains('vip')) return; box.classList.remove('vip'); box.removeEventListener('click', entra); premio(); setTimeout(() => { TK.ver(false, true); abrirCine(); }, 450); };
     setTimeout(() => { box.classList.add('vip'); box.setAttribute('role', 'button'); box.tabIndex = 0; TK.ver(true); box.addEventListener('click', entra); box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); entra(); } }); try { box.focus({ preventScroll: true }); } catch (e) {} }, 900);
   }

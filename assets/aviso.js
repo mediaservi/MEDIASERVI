@@ -1,4 +1,4 @@
-/* mediaservi.com · aviso legal: la ventana que abre el enlace del pie de todas las páginas (español e inglés).
+/* mediaservi.com · aviso legal: la ventana que abre el enlace del pie de todas las páginas (español, inglés y catalán; v1.1).
    El texto completo está en LEGAL.md, DISCLAIMER.md, PRIVACY.md y COOKIES.md del repositorio. */
 (function () {
   'use strict'; if (window.MSAVISO) return;
@@ -21,7 +21,16 @@
       '<b>Privacy.</b> There are no first-party cookies, analytics or tracking. The embedded videos and map belong to third parties and apply their own policies when you open them.',
       '<b>Personal project.</b> It is the author’s own initiative, unrelated to his employer, which does not commission, fund or endorse it.',
       '<b>Governing law and contact.</b> Spanish law. Contact: <a href="mailto:mediaservibcn@gmail.com">mediaservibcn@gmail.com</a>' ],
-      d: ['Full legal notice', 'Warranties and liability', 'Privacy', 'Cookies'] }
+      d: ['Full legal notice', 'Warranties and liability', 'Privacy', 'Cookies'] },
+    ca: { t: 'AVÍS LEGAL', c: 'Tancar', p: [
+      '<b>Qui hi ha al darrere.</b> mediaservi.com és el web personal d’un particular, fet per afició. No és una empresa ni ofereix serveis; no té publicitat, afiliació ni ingressos de cap mena.',
+      '<b>Tal com és.</b> El web s’ofereix sense garanties. La informació que mostra és orientativa i pot no estar al dia: confirma-la abans de prendre cap decisió basada en ella.',
+      '<b>Responsabilitat.</b> Fins on ho permeti la llei, l’autor no respon dels danys derivats del seu ús. Res d’això exclou el que la llei no permet excloure ni els drets irrenunciables dels consumidors.',
+      '<b>Marques de tercers.</b> Les marques, els noms i els productes citats pertanyen als seus titulars i s’esmenten només com a referència, sense patrocini, certificació ni aval.',
+      '<b>Privadesa.</b> No hi ha galetes pròpies, analítica ni seguiment. Els vídeos i el mapa incrustats són de tercers i apliquen les seves pròpies polítiques quan els obres.',
+      '<b>Projecte personal.</b> És una iniciativa de l’autor, aliena a l’empresa on treballa, que no l’encarrega, no la finança ni l’avala.',
+      '<b>Llei aplicable i contacte.</b> Legislació espanyola. Contacte: <a href="mailto:mediaservibcn@gmail.com">mediaservibcn@gmail.com</a>' ],
+      d: ['Avís legal complet', 'Garanties i responsabilitat', 'Privadesa', 'Galetes'] }
   };
   var DOCS = ['LEGAL.md', 'DISCLAIMER.md', 'PRIVACY.md', 'COOKIES.md'], ov = null, antes = null;
   var CSS = '.msav{position:fixed;inset:0;z-index:400;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top,0px)) 14px max(14px,env(safe-area-inset-bottom,0px));background:rgba(4,3,8,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}' +
@@ -34,7 +43,7 @@
     '@media (max-width:520px){.msav-w{padding:18px 16px 14px;font-size:13px}}';
   function cierra() { if (!ov) return; ov.remove(); ov = null; try { antes && antes.focus(); } catch (e) {} }
   function abrir(l) {
-    if (ov) return; var x = TX[l === 'es' ? 'es' : 'en']; antes = document.activeElement;
+    if (ov) return; var x = TX[TX[l] ? l : 'es']; antes = document.activeElement;
     if (!document.getElementById('msav-css')) { var st = document.createElement('style'); st.id = 'msav-css'; st.textContent = CSS; document.head.appendChild(st); }
     ov = document.createElement('div'); ov.className = 'msav'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', x.t);
     ov.innerHTML = '<div class="msav-w"><button type="button" class="msav-x" aria-label="' + x.c + '">✕</button><h2>' + x.t + '</h2>' + x.p.map(function (p) { return '<p>' + p + '</p>'; }).join('') +
@@ -45,5 +54,5 @@
   }
   window.MSAVISO = { abrir: abrir, cierra: cierra };
   /* cualquier enlace con data-aviso abre la ventana en vez de irse a GitHub */
-  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-aviso]'); if (!a) return; e.preventDefault(); e.stopPropagation(); var l = a.getAttribute('data-aviso') || document.documentElement.lang || navigator.language || 'es'; abrir(/^(es|ca|gl|eu)/i.test(l) ? 'es' : 'en'); }, true);
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-aviso]'); if (!a) return; e.preventDefault(); e.stopPropagation(); var l = a.getAttribute('data-aviso') || document.documentElement.lang || navigator.language || 'es'; l = String(l).slice(0, 2).toLowerCase(); abrir(TX[l] ? l : /^(gl|eu)$/.test(l) ? 'es' : 'en'); }, true);
 })();

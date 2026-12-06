@@ -1,15 +1,17 @@
 # MEDIASERVI
 
-**Versión actual: v1.0** · historial en [`CHANGELOG.md`](CHANGELOG.md)
+**Versión actual: v1.1** · historial en [`CHANGELOG.md`](CHANGELOG.md)
 
-## Cambios de la versión actual (v1.0)
-- **Primera versión numerada de la web.**
-- **Pie igual que en todas las apps:** la línea sale del panel AVHUB ADMIN («MEDIASERVI v1.0 …», en el idioma de la página), seguida del aviso legal propio de mediaservi.com y de los accesos directos. Portada y KLUB. En el móvil pasa a dos líneas para no cortarse.
-- `assets/credito.js`: el módulo común del pie; aquí no abre el aviso de las apps (el de la web lo abre `aviso.js`) y descarta textos con etiquetas.
+## Cambios de la versión actual (v1.1 · 06-12-2026)
+- **Catalán en toda la web** (decisión de Josep del 06-12-2026: todas las webs y apps en ES/EN/CA): portada, museo, terminal, pantalla holográfica, favoritos, cómo llegar, pestañas, KLUB, aviso legal (`assets/aviso.js`) y accesos directos (`assets/accesos.js`). El selector de idioma tiene ya Español, English y Català.
+- **El idioma viaja entre las webs:** se lee `?lang=es|en|ca` al cargar, por encima de lo guardado (`ms-lang`) y de la zona horaria; sin `?lang` ni elección guardada, un navegador en catalán (Cataluña, Baleares, Valencia o Andorra) abre en catalán. Los enlaces a AVHUB y a las apps (`avhub.`, `screens.`, `systems.`, `adposter.`, `vjshow.`, `msgame.mediaservi.com`) llevan `?lang=<idioma actual>`, también los de la pantalla holográfica del museo y los de ACCESOS DIRECTOS (la dirección que se lee y se copia sigue limpia). El KLUB abre en el idioma de la web.
+- **Cuenta atrás de AVHUB con hora fija de Madrid** (07-05-2027 00:00 CEST): la misma en cualquier huso horario.
+- **`sitemap.xml`** con las dos páginas de prensa (`premsa/wonderwalk/` y `premsa/meviland/`).
+- Pie con «MEDIASERVI v1.1»; scripts comunes con `?v=1.1`.
 
 **[mediaservi.com](https://mediaservi.com)** — web de MEDIASERVI (Barcelona): proyectos audiovisuales, pantallas LED, gaming y experiencias.
 
-Una web de una sola pantalla, en español e inglés, con portada, museo digital en 3D, parques temáticos y experiencias favoritas, redes de contacto y cómo llegar (solo con cita previa).
+Una web de una sola pantalla, en español, inglés y catalán, con portada, museo digital en 3D, parques temáticos y experiencias favoritas, redes de contacto y cómo llegar (solo con cita previa).
 
 ## Accesos directos (27-11-2026)
 En el pie, junto a «Aviso legal», el enlace **ACCESOS DIRECTOS** abre una ventana con la dirección de esta web (resaltada, «Estás aquí»), la de la portada AVHUB y la de cada app: SCREENS, SYSTEMS, ADPOSTER, VJSHOW y MSGAME. Cada línea lleva el nombre (abre la web), la dirección entera para leerla o dictarla y un botón COPIAR. Va en el idioma de la web (en catalán si el navegador lo está); `mediaservi.com/#accesos` la abre directamente. Código en `assets/accesos.js`. Probada en TV, ordenador, tablet y móvil vertical y horizontal; en móviles estrechos el pie aprieta la interletra para que quepa entero.
