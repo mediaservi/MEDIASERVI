@@ -1,5 +1,10 @@
 # MEDIASERVI · historial de cambios
 
+## v1.7
+- Sala de premsa en català (`premsa/`): WONDERWALK (castell de Cardona) i MEVILAND (castell de Montsoriu), novetats en català i contacte. Enllaç «Premsa» al peu de la web.
+- WONDERWALK: vídeo de presentació en català (horitzontal i vertical) al dossier; correccions de text i nivells com al joc.
+- Dossiers en PDF regenerats: els enllaços ara porten a mediaservi.com.
+
 ## v1.6
 - Museo digital: CONSOLAS 1979–2025, POSTERS CINE y POSTERS KLUB llevan imagen propia en su botón, como el resto.
 

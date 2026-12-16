@@ -97,7 +97,9 @@ th{width:34%;padding-right:18px;font:13px/1.5 'Share Tech Mono',monospace;letter
 @media (max-width:560px){
   body{font-size:16px}
   .kit{font-size:11px;letter-spacing:.18em}
-  .acts .pill:first-child{display:none}
+  .acts .pill[download]{display:none}
+  .kit{display:none}
+  .acts{margin-left:auto}
   .pj{grid-template-columns:110px 1fr;gap:14px;padding:14px}
   .pj h3{font-size:19px}
   .grid{grid-template-columns:1fr}
@@ -150,3 +152,31 @@ th{width:34%;padding-right:18px;font:13px/1.5 'Share Tech Mono',monospace;letter
 
   .bloc figcaption{font-size:8.5pt}
 }
+
+/* v1.1 · sala de premsa (índex) */
+.hero-sala .hero-in{text-align:center}
+.cap-hero{color:#fff;opacity:.95;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+.sala-h1{font-size:clamp(30px,4.6vw,60px);max-width:980px;margin:0 auto 14px;text-shadow:0 4px 22px rgba(0,0,0,.75)}
+.joc-in{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(22px,4vw,56px);align-items:start}
+.joc-in>*{min-width:0}
+.vid video,.vid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.vid figcaption{margin-top:10px;font-size:14px;color:#a9a2bb}
+.vid figcaption a{overflow-wrap:anywhere}
+.joc .txt p{font-size:17px}
+.rec{list-style:none;margin-top:22px;display:grid;gap:10px}
+.rec a{display:flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#fff;text-decoration:none;font-weight:600}
+.rec a::after{content:'→';margin-left:auto;color:var(--ac)}
+.rec a:hover,.rec a:focus-visible{border-color:var(--ac)}
+a:focus-visible,.btn:focus-visible,.pill:focus-visible,video:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.nv{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.nv article{padding:22px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.nv h3{font-size:21px;margin-bottom:8px}
+.nv p{font-size:16px}
+.nv .prep{border-color:color-mix(in srgb,var(--ac2) 55%,transparent)}
+.etq{display:inline-block;margin-bottom:10px;padding:4px 10px;border-radius:999px;background:var(--ac2);color:#1a1022;font:12px/1.2 'Share Tech Mono',monospace;letter-spacing:.16em}
+.vid-sec .vid{max-width:960px;margin:0 auto}
+@media (max-width:900px){.joc-in,.nv{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.g img,.btn{transition:none}.g:hover img,.btn:hover{transform:none}}
+@media print{.j-sala .hero{height:120mm}.vid video{display:none}.rec a{min-height:0;padding:1.5mm 3mm}.nv{grid-template-columns:1fr 1fr;gap:4mm}.nv article{padding:4mm;break-inside:avoid}.joc-in{grid-template-columns:1.1fr 1fr;gap:8mm}}
+@media print{.vid-sec{break-inside:avoid}.vid-sec video{display:none}.vid-sec h2{font-size:14pt}}
+@media print{.pjs+.vid-sec{break-before:page}.vid-sec+.gal{break-before:auto;padding-top:2mm}.vid-sec{padding-bottom:2mm}}
