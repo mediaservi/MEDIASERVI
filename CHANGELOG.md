@@ -1,5 +1,8 @@
 # MEDIASERVI · historial de cambios
 
+## v1.8
+- Sala de premsa i dossiers en PDF: el crèdit del «coworker» ara diu «diferents IAs o Superintel·ligències». PDFs regenerats.
+
 ## v1.7
 - Sala de premsa en català (`premsa/`): WONDERWALK (castell de Cardona) i MEVILAND (castell de Montsoriu), novetats en català i contacte. Enllaç «Premsa» al peu de la web.
 - WONDERWALK: vídeo de presentació en català (horitzontal i vertical) al dossier; correccions de text i nivells com al joc.
