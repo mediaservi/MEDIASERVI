@@ -1,5 +1,8 @@
 # MEDIASERVI · historial de cambios
 
+## v1.9
+- Portada: retirado un nombre de IA de las palabras clave (meta keywords).
+
 ## v1.8
 - Sala de premsa i dossiers en PDF: el crèdit del «coworker» ara diu «diferents IAs o Superintel·ligències». PDFs regenerats.
 
