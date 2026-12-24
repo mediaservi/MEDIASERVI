@@ -14,7 +14,59 @@
 <link rel="canonical" href="https://mediaservi.com/premsa/">
 <link rel="icon" type="image/svg+xml" href="../assets/logos/mediaservi-badge.svg">
 <link rel="stylesheet" href="premsa.css?v=1.1">
-<style>:root{--ac:#f5c542;--ac2:#e94bd8;--fons:#141028}</style>
+<link rel="alternate" hreflang="ca" href="https://mediaservi.com/premsa/">
+<link rel="alternate" hreflang="es" href="https://mediaservi.com/prensa/">
+<link rel="alternate" hreflang="en" href="https://mediaservi.com/press/">
+<link rel="alternate" hreflang="x-default" href="https://mediaservi.com/premsa/">
+<style>:root{--ac:#f5c542;--ac2:#e94bd8;--fons:#141028}
+.langs{display:flex;gap:.4rem;align-items:center}.langs a{padding:.26rem .6rem;border:1px solid rgba(255,255,255,.4);border-radius:999px;color:#fff;text-decoration:none;font-size:.78rem;font-weight:600}.langs a.on{background:var(--ac);color:#141028;border-color:var(--ac)}
+.clau{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.1rem 0 .2rem}.clau span{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:.6rem;padding:.38rem .7rem;font-size:.92rem}
+.faq details{border:1px solid rgba(255,255,255,.16);border-radius:.7rem;padding:.7rem 1rem;margin:.55rem 0;background:rgba(255,255,255,.04)}.faq summary{cursor:pointer;font-weight:700}.faq details p{margin:.5rem 0 .2rem}
+.rel ul{margin:.4rem 0 .2rem;padding-left:1.15rem}.rel li{margin:.3rem 0}
+.actu{opacity:.75;font-size:.9rem}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "MediaServi",
+      "url": "https://mediaservi.com/",
+      "logo": "https://mediaservi.com/assets/logos/mediaservi-badge.svg",
+      "description": "MediaServi és el projecte personal de Josep Tarroja: jocs i aplicacions gratuïts i de codi obert que funcionen des del navegador, en català, castellà i anglès. No és una empresa: és una afició, sense ànim de lucre.",
+      "founder": {"@type": "Person", "name": "Josep Tarroja", "jobTitle": "Consultor audiovisual", "url": "https://mediaservi.com/"},
+      "email": "mediaservibcn@gmail.com",
+      "sameAs": ["https://www.linkedin.com/in/joseptarroja/", "https://msgame.mediaservi.com/", "https://avhub.mediaservi.com/"]
+    },
+    {
+      "@type": "WebPage",
+      "name": "Sala de premsa · mediaservi.com",
+      "url": "https://mediaservi.com/premsa/",
+      "inLanguage": "ca",
+      "isPartOf": {"@type": "WebSite", "name": "mediaservi.com", "url": "https://mediaservi.com/"},
+      "about": {"@type": "Organization", "name": "MediaServi", "url": "https://mediaservi.com/"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Què és MediaServi?", "acceptedAnswer": {"@type": "Answer", "text": "És el projecte personal de Josep Tarroja, consultor audiovisual: jocs i aplicacions gratuïts i de codi obert, fets per afició, que funcionen des del navegador sense instal·lar res."}},
+        {"@type": "Question", "name": "MediaServi és una empresa?", "acceptedAnswer": {"@type": "Answer", "text": "No. És una afició personal, sense ànim de lucre: tot el que publica és gratuït, sense publicitat, i el codi es publica amb llicència GPL-3.0."}},
+        {"@type": "Question", "name": "Què es pot trobar a MediaServi?", "acceptedAnswer": {"@type": "Answer", "text": "La sala de jocs MSGAME, amb més de vint jocs i concursos (entre ells WONDERWALK i MEVILAND), els viatges en 3D d'ONRIDE i la família d'apps AVHUB: SCREENS, SYSTEMS, ADPOSTER, VJSHOW, MSP-KLUB i MSP-THEATER."}},
+        {"@type": "Question", "name": "En quins idiomes està MediaServi?", "acceptedAnswer": {"@type": "Answer", "text": "En català, castellà i anglès."}},
+        {"@type": "Question", "name": "Qui és la Mevi?", "acceptedAnswer": {"@type": "Answer", "text": "La Mevi és la mascota de MediaServi: presenta la sala de jocs MSGAME, protagonitza WONDERWALK i MEVILAND i posa la veu als jocs."}},
+        {"@type": "Question", "name": "Com puc contactar amb MediaServi per a premsa?", "acceptedAnswer": {"@type": "Answer", "text": "Amb Josep Tarroja, a mediaservibcn@gmail.com. Les imatges i els vídeos de la sala de premsa són d'ús lliure per informar, citant «mediaservi.com»."}}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "mediaservi.com", "item": "https://mediaservi.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Sala de premsa", "item": "https://mediaservi.com/premsa/"}
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body class="j-sala">
 <header class="top">
@@ -23,6 +75,7 @@
   <nav class="acts" aria-label="Dossiers">
     <a class="pill" href="meviland/">MEVILAND</a>
     <a class="pill ac" href="wonderwalk/">WONDERWALK</a>
+    <span class="langs" aria-label="Idioma"><a class="on" href="https://mediaservi.com/premsa/" aria-current="page">CA</a><a href="https://mediaservi.com/prensa/">ES</a><a href="https://mediaservi.com/press/">EN</a></span>
   </nav>
 </header>
 
@@ -40,6 +93,9 @@
 </section>
 
 <main>
+<section class="clau-sec" aria-label="Dades clau">
+  <div class="clau"><span><b>Projecte personal</b> de Josep Tarroja</span><span><b>Tot gratuït</b> · sense publicitat</span><span><b>Codi obert</b> GPL-3.0</span><span><b>CA · ES · EN</b></span><span><b>MSGAME</b>: més de 20 jocs i concursos</span><span><b>ONRIDE</b>: viatges en 3D i VR</span><span><b>Apps</b>: AVHUB · SCREENS · SYSTEMS · ADPOSTER · VJSHOW · MSP-KLUB · MSP-THEATER</span></div>
+</section>
 <section class="joc" id="wonderwalk">
   <p class="cap">DESTACAT · CASTELL DE CARDONA (BAGES)</p>
   <h2>WONDERWALK: un conte màgic fins al castell de Cardona</h2>
@@ -98,6 +154,30 @@
   <p><b>Josep Tarroja</b> és consultor audiovisual i, en el seu temps lliure, crea eines i jocs sota el nom de <b>mediaservi.com</b>. No és una empresa: és la seva afició. Tot el que publica és gratuït, de codi obert (llicència GPL-3.0), sense publicitat i sense cap negoci amb els jocs.</p><p>Per fer-los, Josep treballa en <i>cowork</i> amb <b>diferents IAs o Superintel·ligències</b>: ell posa la idea, el guió, la direcció artística i la revisió de cada detall, i elles l'ajuden a programar-los i a construir-los.</p>
 </section>
 
+<section class="rel" id="dossiers">
+  <p class="cap">DOSSIERS DE PREMSA</p>
+  <h2>Tots els dossiers de la sala</h2>
+  <ul>
+    <li><b>Dossier general de MediaServi</b> — aquesta pàgina: el projecte, qui hi ha darrere i com fer servir el material.</li>
+    <li><a href="wonderwalk/"><b>WONDERWALK</b></a> — el conte màgic fins al castell de Cardona: nota de premsa, fitxa, vídeo, imatges en alta resolució i dossier en PDF.</li>
+    <li><a href="meviland/"><b>MEVILAND</b></a> — el regne de fantasia de la Mevi, inspirat en el castell de Montsoriu, amb el seu dossier complet.</li>
+    <li><b>Jocs de MSGAME</b> — cadascun amb la seva nota, la seva fitxa i les seves preguntes freqüents: <a href="encesta/">ENCESTA</a> · <a href="diana/">DIANA</a> · <a href="paloterapia/">PALOTERAPIA</a> · <a href="punteria/">PUNTERÍA</a> · <a href="luckyduck/">LUCKY DUCK</a> · <a href="fortuna/">LA FORTUNA</a> · <a href="bolera/">BOLERA</a> · <a href="graffer/">GRAFFER</a> · <a href="shateki/">SHATEKI</a> · <a href="cityrunner/">CITY RUNNER</a> · <a href="dustyrun/">DUSTY RUN</a> · <a href="runas/">RUNAS</a> · <a href="tvshow/">TV SHOW</a> · <a href="pared/">LA PARED</a> · <a href="plop/">PLOP!</a> · <a href="traca/">TRACA</a> · <a href="ekchuah/">EK CHUAH</a> · <a href="krazygolf/">KRAZYGOLF</a>.</li>
+    <li><b>ONRIDE</b> — <a href="onride/"><b>ONRIDE LAB</b></a>, el laboratori de muntanyes russes en primera persona, i els seus viatges 3D propis: <a href="onride/vulkan/">VULKAN</a> · <a href="onride/madmine/">MADMINE</a> · <a href="onride/cybertrip/">CYBERTRIP</a> · <a href="onride/mevisky/">MEVI SKY</a> · <a href="onride/wildwaters/">WILD WATERS</a> · <a href="onride/holidayworld/">HOLIDAY WORLD</a> · <a href="onride/dinosky/">DINOSKY</a> · <a href="onride/moonexplorer/">MOON EXPLORER</a> · <a href="onride/shrinkrally/">SHRINK RALLY</a>.</li>
+    <li><b>Apps de la família AVHUB</b> — eines gratuïtes per a professionals de l'audiovisual: <a href="apps/avhub/">AVHUB</a> · <a href="apps/screens/">SCREENS</a> · <a href="apps/systems/">SYSTEMS</a> · <a href="apps/adposter/">ADPOSTER</a> · <a href="apps/vjshow/">VJSHOW</a> · <a href="apps/msp-klub/">MSP-KLUB</a> · <a href="apps/msp-theater/">MSP-THEATER</a>.</li>
+  </ul>
+</section>
+
+<section class="faq">
+  <p class="cap">PREGUNTES FREQÜENTS</p>
+  <h2>MediaServi en preguntes i respostes</h2>
+  <details><summary>Què és MediaServi?</summary><p>És el projecte personal de Josep Tarroja, consultor audiovisual: jocs i aplicacions gratuïts i de codi obert, fets per afició, que funcionen des del navegador sense instal·lar res.</p></details>
+  <details><summary>MediaServi és una empresa?</summary><p>No. És una afició personal, sense ànim de lucre: tot el que publica és gratuït, sense publicitat, i el codi es publica amb llicència GPL-3.0.</p></details>
+  <details><summary>Què es pot trobar a MediaServi?</summary><p>La sala de jocs <b>MSGAME</b>, amb més de vint jocs i concursos (entre ells WONDERWALK i MEVILAND), els viatges en 3D d'<b>ONRIDE</b> i la família d'apps <b>AVHUB</b>: SCREENS, SYSTEMS, ADPOSTER, VJSHOW, MSP-KLUB i MSP-THEATER.</p></details>
+  <details><summary>En quins idiomes està MediaServi?</summary><p>En català, castellà i anglès.</p></details>
+  <details><summary>Qui és la Mevi?</summary><p>La Mevi és la mascota de MediaServi: presenta la sala de jocs MSGAME, protagonitza WONDERWALK i MEVILAND i posa la veu als jocs.</p></details>
+  <details><summary>Com puc contactar amb MediaServi per a premsa?</summary><p>Amb Josep Tarroja, a <a href="mailto:mediaservibcn@gmail.com">mediaservibcn@gmail.com</a>. Les imatges i els vídeos de la sala de premsa són d'ús lliure per informar, citant «mediaservi.com».</p></details>
+</section>
+
 <section class="contacte">
   <h2>Contacte de premsa</h2>
   <p><b>Josep Tarroja</b> · mediaservi.com<br><a href="mailto:mediaservibcn@gmail.com">mediaservibcn@gmail.com</a><br><a href="https://www.linkedin.com/in/joseptarroja/" target="_blank" rel="noopener">linkedin.com/in/joseptarroja</a></p>
@@ -105,6 +185,7 @@
   <p class="altre">Les imatges i el vídeo són d'ús lliure per informar sobre els jocs, citant «mediaservi.com». El vídeo fa servir veus sintètiques generades amb Microsoft Azure AI Speech.</p>
 </section>
 </main>
+<p class="actu">Dossier actualitzat el 24 de desembre de 2026.</p>
 <footer class="pie">Sala de premsa v1.1 2026 · un projecte fet amb ♥ by <a href="https://mediaservi.com/">mediaservi.com</a></footer>
 </body>
 </html>
