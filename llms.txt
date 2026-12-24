@@ -2,23 +2,72 @@
 
 > MediaServi is Josep Tarroja's personal, non-profit project: free, open-source games and applications that run in the browser, in Catalan, Spanish and English. It is not a company. Everything is free, with no advertising, under the GPL-3.0 licence. Press contact: Josep Tarroja, mediaservibcn@gmail.com.
 
-MediaServi publishes MSGAME (a 3D party game room with more than twenty games and contests), ONRIDE (3D and VR rides) and the AVHUB family of apps (SCREENS, SYSTEMS, ADPOSTER, VJSHOW, MSP-KLUB, MSP-THEATER). Its mascot is Mevi.
+MediaServi publishes MSGAME (a 3D party game room with more than twenty games and contests), ONRIDE (first-person 3D and VR rides) and the AVHUB family of apps (AVHUB, SCREENS, SYSTEMS, ADPOSTER, VJSHOW, MSP-KLUB, MSP-THEATER). Its mascot is Mevi. Every press dossier below is published in Catalan (premsa), Spanish (prensa) and English (press) with the same facts.
 
-## Press dossiers
+## Press room
 
-- [MediaServi general dossier (Catalan)](https://mediaservi.com/premsa/): the project, who is behind it, press contact and FAQ.
-- [MediaServi general dossier (Spanish)](https://mediaservi.com/prensa/): the project, who is behind it, press contact and FAQ.
-- [MediaServi general dossier (English)](https://mediaservi.com/press/): the project, who is behind it, press contact and FAQ.
-- [WONDERWALK press dossier (Catalan)](https://mediaservi.com/premsa/wonderwalk/): free 3D adventure game inspired by Cardona Castle and the legend of Adalés. Fact sheet, video, high-resolution images and PDF.
-- [WONDERWALK press dossier (Spanish)](https://mediaservi.com/prensa/wonderwalk/): free 3D adventure game inspired by Cardona Castle and the legend of Adalés. Fact sheet, video and high-resolution images.
-- [WONDERWALK press dossier (English)](https://mediaservi.com/press/wonderwalk/): free 3D adventure game inspired by Cardona Castle and the legend of Adalés. Fact sheet, video and high-resolution images.
-- [MEVILAND press dossier (Catalan)](https://mediaservi.com/premsa/meviland/): Mevi's fantasy kingdom, inspired by Montsoriu Castle. Fact sheet, images and PDF.
+- [Press room (Catalan)](https://mediaservi.com/premsa/): general MediaServi dossier, press contact and FAQ.
+- [Press room (Spanish)](https://mediaservi.com/prensa/): general MediaServi dossier, press contact and FAQ.
+- [Press room (English)](https://mediaservi.com/press/): general MediaServi dossier, press contact and FAQ.
+
+## Game dossiers — MSGAME
+
+Each game is free in the browser at https://msgame.mediaservi.com/?juego=KEY&lang=en (replace KEY and lang as needed). Dossiers: https://mediaservi.com/press/KEY/ (English), https://mediaservi.com/prensa/KEY/ (Spanish), https://mediaservi.com/premsa/KEY/ (Catalan).
+
+- WONDERWALK (wonderwalk): free 3D adventure game inspired by Cardona Castle and the legend of Adalés; fact sheet, video, high-resolution images and PDF.
+- MEVILAND (meviland): Mevi's 3D fantasy kingdom, inspired by Montsoriu Castle; four worlds, twelve trials and four endings.
+- ENCESTA (encesta): three throwing games in one cartridge — BALLHOP, BASKET and STREET.
+- DIANA (diana): five ways to hit the centre — axes and bow, pub darts, the dunk tank, custard pies and firefighters.
+- PALOTERAPIA (paloterapia): whack what pops up before it hides, in five settings — Halloween, Zombies, Aliens, Sports and Disco.
+- PUNTERÍA (punteria): shooting gallery with six scenes — Haunted, Western, Galaxy, Alpine, Zombieland and Warfront.
+- LUCKY DUCK (luckyduck): hook the rubber ducks by their ring before time runs out.
+- LA FORTUNA (fortuna): a fairground square for events with a fortune teller, a roulette and a slot machine sharing one prize list (+18).
+- BOLERA (bolera): a ten-frame bowling game.
+- GRAFFER (graffer): spray-paint murals on a wall; saved murals later appear in other games.
+- SHATEKI (shateki): knock the prizes off the shelf with corks, Japanese-festival style.
+- CITY RUNNER (cityrunner): a foot race through the city, dodging obstacles to the rhythm of the music.
+- DUSTY RUN (dustyrun): arcade off-road rally on dirt tracks.
+- RUNAS (runas): draw runes in the air to undo the ones falling from the aurora borealis.
+- TV SHOW (tvshow): TV quiz show with four contests — TRUE or FALSE, LA CLAVE, LETRA A LETRA and EL GRAN SHOW.
+- LA PARED (pared): a body-tracking game — strike the pose that fits the hole in the approaching wall.
+- PLOP! (plop): a body-tracking game — burst as many bubbles as you can before time runs out.
+- TRACA (traca): fireworks in time with the music over a Mediterranean rooftop at night.
+- EK CHUAH (ekchuah): EL MISTERIO DE EK CHUAH, an interactive-video adventure in a Maya temple, with the cacao route and the jade route.
+- KRAZYGOLF (krazygolf): three ways to play golf — KRAZY (twelve holes in a party house), MINIGOLF and SIMULADOR.
+
+## Ride dossiers — ONRIDE
+
+ONRIDE rides are played inside ONRIDE LAB at https://msgame.mediaservi.com/?juego=onride&lang=en. Dossiers: https://mediaservi.com/press/onride/ and https://mediaservi.com/press/onride/RIDE/ (same pattern in Spanish and Catalan).
+
+- ONRIDE LAB (onride): first-person roller-coaster lab — a catalogue of 17 attractions (34 YouTube videos and 5 freely licensed 360° trips) plus ONRIDE's own code-generated 3D rides.
+- VULKAN (onride/vulkan): a mine cart ride through a tropical volcanic island, with tikis, a cave and lava.
+- MADMINE (onride/madmine): a mine ride with a miner mole, gems and mushrooms.
+- CYBERTRIP (onride/cybertrip): a futuristic city trip with a flying car and an articulated android.
+- MEVI SKY (onride/mevisky): a flight among floating islands and a sea of clouds, with balloons and a biplane.
+- WILD WATERS (onride/wildwaters): a tropical river boat ride with a pirate cave, a galleon, a kraken and a 48 m horseshoe waterfall.
+- HOLIDAY WORLD (onride/holidayworld): a ride through the holidays of the year, a fan tribute to "The Nightmare Before Christmas" (1993); in development (beta).
+- DINOSKY (onride/dinosky): a first-person flight on a pteranodon over a prehistoric valley.
+- MOON EXPLORER (onride/moonexplorer): a 3D ride with a lunar exploration theme.
+- SHRINK RALLY (onride/shrinkrally): a miniature rally ride in a shrunk rally truck, with Mevi as passenger.
+
+## App dossiers — AVHUB family
+
+Dossiers: https://mediaservi.com/press/apps/APP/ (same pattern in Spanish and Catalan).
+
+- AVHUB (apps/avhub): the front door of MediaServi's free tools for audiovisual professionals — https://avhub.mediaservi.com
+- SCREENS (apps/screens): LED and projection screen calculator, from a single screen to immersive rooms — https://screens.mediaservi.com
+- SYSTEMS (apps/systems): calculation console for audiovisual projects — LED electronics, displays, signal, audio, sound, video conferencing, cameras and control — https://systems.mediaservi.com
+- ADPOSTER (apps/adposter): simple, free digital signage for small businesses — https://adposter.mediaservi.com
+- VJSHOW (apps/vjshow): music-reactive visuals in the browser for parties, events and venues — https://vjshow.mediaservi.com
+- MSP-KLUB (apps/msp-klub): the MediaServi club's ADPOSTER poster playlist — https://msp-klub.netlify.app
+- MSP-THEATER (apps/msp-theater): the MSP-THEATER ADPOSTER poster playlist — https://msp-theater.netlify.app
 
 ## Play
 
 - [MSGAME game room](https://msgame.mediaservi.com/): all the games, free in the browser.
-- [Play WONDERWALK](https://msgame.mediaservi.com/?juego=wonderwalk&lang=en): direct link to the game.
-- [Play MEVILAND](https://msgame.mediaservi.com/?juego=meviland&lang=en): direct link to the game.
+- [Play WONDERWALK](https://msgame.mediaservi.com/?juego=wonderwalk&lang=en)
+- [Play MEVILAND](https://msgame.mediaservi.com/?juego=meviland&lang=en)
+- [Open ONRIDE LAB](https://msgame.mediaservi.com/?juego=onride&lang=en)
 
 ## Source code
 
