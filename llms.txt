@@ -1,0 +1,26 @@
+# MediaServi
+
+> MediaServi is Josep Tarroja's personal, non-profit project: free, open-source games and applications that run in the browser, in Catalan, Spanish and English. It is not a company. Everything is free, with no advertising, under the GPL-3.0 licence. Press contact: Josep Tarroja, mediaservibcn@gmail.com.
+
+MediaServi publishes MSGAME (a 3D party game room with more than twenty games and contests), ONRIDE (3D and VR rides) and the AVHUB family of apps (SCREENS, SYSTEMS, ADPOSTER, VJSHOW, MSP-KLUB, MSP-THEATER). Its mascot is Mevi.
+
+## Press dossiers
+
+- [MediaServi general dossier (Catalan)](https://mediaservi.com/premsa/): the project, who is behind it, press contact and FAQ.
+- [MediaServi general dossier (Spanish)](https://mediaservi.com/prensa/): the project, who is behind it, press contact and FAQ.
+- [MediaServi general dossier (English)](https://mediaservi.com/press/): the project, who is behind it, press contact and FAQ.
+- [WONDERWALK press dossier (Catalan)](https://mediaservi.com/premsa/wonderwalk/): free 3D adventure game inspired by Cardona Castle and the legend of Adalés. Fact sheet, video, high-resolution images and PDF.
+- [WONDERWALK press dossier (Spanish)](https://mediaservi.com/prensa/wonderwalk/): free 3D adventure game inspired by Cardona Castle and the legend of Adalés. Fact sheet, video and high-resolution images.
+- [WONDERWALK press dossier (English)](https://mediaservi.com/press/wonderwalk/): free 3D adventure game inspired by Cardona Castle and the legend of Adalés. Fact sheet, video and high-resolution images.
+- [MEVILAND press dossier (Catalan)](https://mediaservi.com/premsa/meviland/): Mevi's fantasy kingdom, inspired by Montsoriu Castle. Fact sheet, images and PDF.
+
+## Play
+
+- [MSGAME game room](https://msgame.mediaservi.com/): all the games, free in the browser.
+- [Play WONDERWALK](https://msgame.mediaservi.com/?juego=wonderwalk&lang=en): direct link to the game.
+- [Play MEVILAND](https://msgame.mediaservi.com/?juego=meviland&lang=en): direct link to the game.
+
+## Source code
+
+- [MSGAME on GitHub](https://github.com/mediaservi/MSGAME): game room source code and game fact sheets (README).
+- [mediaservi.com on GitHub](https://github.com/mediaservi/MEDIASERVI): website source code.
