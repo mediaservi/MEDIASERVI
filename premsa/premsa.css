@@ -180,3 +180,17 @@ a:focus-visible,.btn:focus-visible,.pill:focus-visible,video:focus-visible{outli
 @media print{.j-sala .hero{height:120mm}.vid video{display:none}.rec a{min-height:0;padding:1.5mm 3mm}.nv{grid-template-columns:1fr 1fr;gap:4mm}.nv article{padding:4mm;break-inside:avoid}.joc-in{grid-template-columns:1.1fr 1fr;gap:8mm}}
 @media print{.vid-sec{break-inside:avoid}.vid-sec video{display:none}.vid-sec h2{font-size:14pt}}
 @media print{.pjs+.vid-sec{break-before:page}.vid-sec+.gal{break-before:auto;padding-top:2mm}.vid-sec{padding-bottom:2mm}}
+
+/* Navegacio principal de la sala de premsa: MediaServi > MSGAME / ONRIDE / AVHUB */
+.mainnav{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;background:var(--fons,#141028);border-bottom:1px solid rgba(255,255,255,.14);padding:.45rem .8rem;position:relative;z-index:60}
+.mainnav .mn-item{color:#fff;text-decoration:none;font-weight:700;font-size:.86rem;padding:.34rem .6rem;border-radius:.55rem;cursor:pointer;list-style:none}
+.mainnav summary.mn-item::-webkit-details-marker{display:none}
+.mainnav .mn-item:hover{background:rgba(255,255,255,.09)}
+.mainnav .mn-brand{color:var(--ac,#f5c542)}
+.mainnav .mn-dd{position:relative}
+.mainnav .mn-dd summary::after{content:" \25BE";opacity:.7}
+.mainnav .mn-panel{position:absolute;top:calc(100% + .3rem);left:0;min-width:230px;max-height:70vh;overflow:auto;background:#1d1740;border:1px solid rgba(255,255,255,.2);border-radius:.7rem;padding:.45rem;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.mainnav .mn-panel a{display:block;color:#fff;text-decoration:none;font-size:.88rem;padding:.32rem .55rem;border-radius:.45rem;white-space:nowrap}
+.mainnav .mn-panel a:hover{background:rgba(255,255,255,.1)}
+.mainnav .mn-panel a.mn-head{color:var(--ac,#f5c542);font-weight:700;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:.3rem}
+@media (max-width:640px){.mainnav .mn-dd{flex:1 1 100%}.mainnav .mn-panel{position:static;min-width:0;max-height:none;box-shadow:none;margin:.2rem 0}}
