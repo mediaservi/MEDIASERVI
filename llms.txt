@@ -2,7 +2,7 @@
 
 > MediaServi is Josep Tarroja's personal, non-profit project: free, open-source games and applications that run in the browser, in Catalan, Spanish and English. It is not a company. Everything is free, with no advertising, under the GPL-3.0 licence. Press contact: Josep Tarroja, mediaservibcn@gmail.com.
 
-MediaServi publishes MSGAME (a 3D party game room with more than twenty games and contests), ONRIDE (first-person 3D and VR rides) and the AVHUB family of apps (AVHUB, SCREENS, SYSTEMS, ADPOSTER, VJSHOW, MSP-KLUB, MSP-THEATER). Its mascot is Mevi. Every press dossier below is published in Catalan (premsa), Spanish (prensa) and English (press) with the same facts.
+MediaServi publishes MSGAME (a 3D party game room with more than twenty games and contests), ONRIDE (first-person 3D and VR rides) and the AVHUB family of apps (AVHUB, SCREENS, SYSTEMS, ADPOSTER, VJSHOW). Its mascot is Mevi. Every press dossier below is published in Catalan (premsa), Spanish (prensa) and English (press) with the same facts.
 
 ## Press room
 
@@ -59,8 +59,6 @@ Dossiers: https://mediaservi.com/press/apps/APP/ (same pattern in Spanish and Ca
 - SYSTEMS (apps/systems): calculation console for audiovisual projects — LED electronics, displays, signal, audio, sound, video conferencing, cameras and control — https://systems.mediaservi.com
 - ADPOSTER (apps/adposter): simple, free digital signage for small businesses — https://adposter.mediaservi.com
 - VJSHOW (apps/vjshow): music-reactive visuals in the browser for parties, events and venues — https://vjshow.mediaservi.com
-- MSP-KLUB (apps/msp-klub): the MediaServi club's ADPOSTER poster playlist — https://msp-klub.netlify.app
-- MSP-THEATER (apps/msp-theater): the MSP-THEATER ADPOSTER poster playlist — https://msp-theater.netlify.app
 
 ## Play
 
